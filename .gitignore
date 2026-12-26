@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-ssr
+dist-local
+dev-media
+.taste-skill
+*.log
+.DS_Store

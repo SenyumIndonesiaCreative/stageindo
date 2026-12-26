@@ -1,0 +1,302 @@
+/* The first screen: a band standing on the headline, under lamps that are the navigation. */
+.hero {
+  --screen: 100svh;
+  /* Where the stage floor lies: the headline, the sentence and the button need the room below it. */
+  --floor: min(var(--screen) * 0.57, var(--screen) - var(--desk) - 28vw - 200px);
+  /* Room above the first row of lamps. The photo is sized to keep that row on the screen. */
+  --sky: 92px;
+  --w: calc((var(--floor) - var(--sky)) / 0.371);
+  --aim: 51.250%;
+  position: relative;
+  height: var(--screen);
+  margin-bottom: calc(var(--desk) * -1);
+  overflow: hidden;
+  /* The same black as the edges of the photo, which can be narrower than a very wide screen. */
+  background: var(--color-floor);
+}
+.hero__plane {
+  /* Trims the bright hairline at the very edge of the scan. */
+  clip-path: inset(0 0.400%);
+  position: absolute;
+  width: var(--w);
+  aspect-ratio: 3 / 2;
+  left: 50%;
+  /* The stage floor in the photo sits 79.5% down; it is laid on the --floor line. */
+  top: calc(var(--floor) - var(--w) * 0.530);
+  translate: calc(var(--aim) * -1) 0;
+}
+.hero__photo,
+.hero__gel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero__photo {
+  object-fit: cover;
+}
+/* A lighting gel: the photo's white light takes the colour, its black stays black. */
+.hero__gel {
+  background: var(--light);
+  mix-blend-mode: multiply;
+  transition: background-color 0.4s;
+}
+
+.switch {
+  position: absolute;
+  translate: -50% -50%;
+}
+.switch a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(38px, var(--w) * 0.085, 56px);
+  height: clamp(38px, var(--w) * 0.085, 56px);
+  outline-offset: -4px;
+}
+.switch__bulb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c);
+  transition: scale 0.35s var(--out);
+}
+.switch .tape {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.3s var(--out);
+}
+.switch--right .tape {
+  left: auto;
+  right: 0;
+}
+.switch[data-lit] {
+  z-index: 1;
+}
+.switch[data-lit] .switch__bulb {
+  scale: 1.700;
+}
+.switch[data-lit] .tape {
+  clip-path: inset(0);
+}
+@media (hover: hover) {
+  .switch a:hover .switch__bulb {
+    scale: 1.900;
+  }
+}
+
+.hero__top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--edge) * 0.9) var(--edge);
+  pointer-events: none;
+}
+.hero__top > * {
+  pointer-events: auto;
+}
+.hero__logo {
+  width: clamp(124px, 13vw, 220px);
+}
+.hero__links {
+  display: flex;
+  gap: 22px;
+  font-size: 17px;
+}
+.hero__link-wide {
+  display: none;
+}
+
+.hero__front {
+  position: absolute;
+  inset: calc(var(--floor) + 10px) var(--edge) auto;
+}
+.hero__title {
+  line-height: 0.92;
+}
+.hero__row {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+.hero__text {
+  font-size: clamp(16px, 1.400vw, 22px);
+  line-height: 1.400;
+  max-width: 37em;
+}
+@media (max-width: 1023px) and (max-height: 520px) {
+  .hero {
+    --screen: calc(28vw + 600px);
+  }
+}
+@media (max-width: 1023px) {
+  .hero__row .btn {
+    justify-self: start;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    --aim: 50%;
+    --sky: 84px;
+    --screen: max(100svh, 560px);
+    --floor: calc(var(--screen) - var(--desk) - 11.200vw - 40px);
+  }
+  .hero__link-wide {
+    display: inline;
+  }
+  .hero__link-narrow {
+    display: none;
+  }
+  .switch .tape,
+  .switch--right .tape {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+  }
+  .hero__row {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title .title__line {
+    animation: rise 0.95s var(--out) both;
+    animation-delay: calc(var(--i) * 110ms + 80ms);
+  }
+  .hero__row > * {
+    animation: settle 0.8s var(--out) 0.42s both;
+  }
+  .hero__row > * + * {
+    animation-delay: 0.5s;
+  }
+  .hero__photo {
+    animation: arrive 2.200s var(--out) both;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.25;
+  }
+}
+
+/* The lighting desk. */
+.desk {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  height: var(--desk);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0 var(--edge);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.desk__left,
+.desk__link {
+  display: none;
+}
+.desk__lamps {
+  display: flex;
+  margin-left: calc(var(--edge) * -0.5);
+}
+.desk__lamps a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 8vw, 46px);
+  height: var(--desk);
+  outline-offset: -6px;
+}
+.desk__bulb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  transition: scale 0.35s var(--out);
+}
+.desk__lamps [data-lit] .desk__bulb {
+  scale: 1.900;
+}
+.desk__tape {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.desk__lamps a:focus-visible .desk__tape {
+  opacity: 1;
+}
+.desk__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  font-size: 17px;
+}
+.desk__book {
+  min-height: 42px;
+  padding: 0 14px;
+  font-size: 17px;
+}
+@media (hover: hover) {
+  .desk__lamps a:hover .desk__bulb {
+    scale: 2.100;
+  }
+  .desk__lamps a:hover .desk__tape {
+    opacity: 1;
+  }
+}
+@media (min-width: 1024px) {
+  .desk {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .desk__left {
+    display: grid;
+    align-items: center;
+  }
+  .desk__left > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.3s,
+      translate 0.4s var(--out);
+  }
+  .desk__left > [data-away] {
+    opacity: 0;
+    translate: 0 14px;
+    pointer-events: none;
+  }
+  .desk__home {
+    width: 128px;
+  }
+  .desk__readout {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .desk__lamps {
+    margin: 0;
+  }
+  .desk__link {
+    display: inline;
+  }
+}
