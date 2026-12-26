@@ -1,0 +1,311 @@
+/* The shows. Each is one screen; the next one opens over it like a beam from its lamp. */
+.anchor {
+  display: block;
+  height: 0;
+}
+.panel {
+  --pad: calc(var(--edge) * 1.100);
+  position: relative;
+  height: calc(100svh - var(--desk));
+  min-height: 540px;
+  overflow: hidden;
+  background: var(--c);
+  color: var(--color-ink);
+}
+.panel__picture {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+/* The silent film fills its picture the way object-fit: cover would. */
+.live {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 177.800cqh);
+  height: max(100cqh, 56.250cqw);
+  translate: -50% -50%;
+  scale: 1.030;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s;
+}
+.live[data-live] {
+  opacity: 1;
+}
+.panel__note {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  font-size: clamp(17px, 1.500vw, 24px);
+  line-height: 1.350;
+  font-weight: 500;
+}
+.panel__note p {
+  max-width: 27em;
+}
+.panel__actions {
+  display: flex;
+  gap: 8px;
+}
+.panel__pause {
+  width: 52px;
+  padding: 0;
+}
+.btn--panel {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+@media (hover: hover) {
+  .btn--panel:hover {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+
+/* Colours of the shows that sit on their picture instead of on their light. */
+.panel--full {
+  background: var(--color-floor);
+  color: var(--color-paper);
+}
+.panel--full .panel__title {
+  color: var(--c);
+}
+.panel--full .btn--panel,
+.panel--lit .btn--panel {
+  background: var(--c);
+  color: var(--color-ink);
+}
+/* Pesta Bergoyang: the title stands on the blue road of its own artwork. */
+.panel--artwork {
+  background: #0d20a8;
+  color: var(--c);
+}
+.panel--artwork .btn--panel {
+  background: var(--c);
+  color: #0d20a8;
+}
+/* Neverland: the stage inside its own cone of light. */
+.panel--beam .panel__pictures {
+  clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
+}
+/* Prambanan Jazz: three frames from one day. */
+.panel--trio .panel__pictures {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+}
+.panel--trio .panel__picture:first-child {
+  grid-column: 1 / -1;
+}
+/* JogjaROCKarta: the crowd under a red gel. */
+.panel--lit .panel__pictures {
+  background: var(--c);
+}
+.panel--lit .panel__picture {
+  mix-blend-mode: multiply;
+}
+.panel--lit .panel__title {
+  color: var(--color-paper);
+}
+.panel--lit .panel__note {
+  background: var(--color-floor);
+  color: var(--color-paper);
+}
+
+/* Narrow screens: picture, title, note. The picture takes whatever height is left. */
+@media (max-width: 1023px) {
+  .panel {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto auto / 100%;
+  }
+  .panel__title {
+    margin: 20px var(--pad) 22px;
+    max-width: max(62svh, 300px);
+  }
+  .panel__note {
+    padding: 0 var(--pad) var(--pad);
+  }
+  .panel--full .panel__title {
+    position: relative;
+    margin-top: -14px;
+  }
+  .panel--lit .panel__pictures {
+    grid-area: 1 / 1;
+  }
+  .panel--lit .panel__title {
+    grid-area: 1 / 1;
+    align-self: start;
+    position: relative;
+  }
+  .panel--lit .panel__note {
+    grid-area: 3 / 1;
+    padding-top: var(--pad);
+  }
+}
+
+/* Wide screens: every show has its own composition. */
+@media (min-width: 1024px) {
+  .panel__pictures {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+  .panel__title {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    max-width: 175svh;
+  }
+  .panel__note {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: var(--pad);
+  }
+
+  .panel--split .panel__pictures {
+    inset: 0 0 0 auto;
+    width: 42%;
+    height: auto;
+  }
+  .panel--split .panel__title {
+    top: calc(var(--pad) * 1.500);
+    right: calc(42% + var(--pad) * 1.500);
+    max-width: 94svh;
+  }
+
+  .panel--full .panel__pictures {
+    height: 100%;
+  }
+  .panel--full .panel__title {
+    bottom: calc(var(--pad) + 88px);
+  }
+  .panel--full .panel__note,
+  .panel--title-bottom .panel__note,
+  .panel--trio .panel__note {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    justify-items: stretch;
+  }
+  .panel--full .panel__note p,
+  .panel--title-bottom .panel__note p,
+  .panel--trio .panel__note p {
+    max-width: 34em;
+  }
+
+  .panel--title-top .panel__title {
+    top: calc(var(--pad) * 1.300);
+  }
+  .panel--title-top .panel__pictures {
+    inset: auto 0 0 30%;
+    height: calc(100% - 16.500vw);
+  }
+  .panel--title-top .panel__note {
+    right: auto;
+    width: 24vw;
+  }
+
+  .panel--title-bottom .panel__pictures {
+    height: calc(100% - 17.500vw - 96px);
+  }
+  .panel--title-bottom .panel__title {
+    top: auto;
+    bottom: calc(var(--pad) + 80px);
+  }
+
+  .panel--beam .panel__pictures {
+    height: calc(100% - 17vw);
+    clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  }
+  .panel--beam .panel__title {
+    top: auto;
+    bottom: calc(var(--pad) * 0.8);
+  }
+  .panel--beam .panel__note {
+    top: var(--pad);
+    bottom: auto;
+    right: auto;
+    width: 23vw;
+  }
+
+  .panel--artwork .panel__pictures {
+    height: 100%;
+  }
+  .panel--artwork .panel__title {
+    left: 30%;
+    right: 30%;
+    max-width: none;
+    top: auto;
+    bottom: calc(var(--pad) + 136px);
+    text-align: center;
+  }
+  .panel--artwork .panel__note p {
+    max-width: none;
+  }
+  .panel--artwork .panel__note {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .panel--trio .panel__title {
+    top: calc(var(--pad) * 1.200);
+  }
+  .panel--trio .panel__pictures {
+    inset: 14.500vw 0 104px;
+    height: auto;
+    grid-template: 1fr / 2.200fr 1.300fr 1.300fr;
+  }
+  .panel--trio .panel__picture:first-child {
+    grid-column: auto;
+  }
+
+  .panel--lit .panel__pictures {
+    inset: 0;
+  }
+  .panel--lit .panel__title {
+    top: calc(var(--pad) * 1.100);
+  }
+  .panel--lit .panel__note {
+    inset: auto 0 0;
+    padding: var(--pad);
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    justify-items: stretch;
+  }
+  .panel--lit .panel__note p {
+    max-width: 34em;
+  }
+}
+
+/* Panels hold still while the next one opens over them. */
+@media (min-height: 604px) and (prefers-reduced-motion: no-preference) {
+  .js .panel {
+    position: sticky;
+    top: 0;
+    margin-bottom: 26svh;
+    will-change: clip-path;
+  }
+  .js .shows > .panel:last-child {
+    margin-bottom: 0;
+  }
+  .js .panel__picture .picture {
+    animation: push linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+}
+@media (max-width: 1023px) and (min-height: 604px) and (prefers-reduced-motion: no-preference) {
+  .js .panel {
+    margin-bottom: 10svh;
+  }
+}
+@keyframes push {
+  from {
+    scale: 1.120;
+  }
+  to {
+    scale: 1;
+  }
+}
