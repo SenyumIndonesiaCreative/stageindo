@@ -184,6 +184,22 @@
 .bill a[aria-current] span {
   transform: translateX(-14px);
 }
+/* A mouse on a name shows its picture first. */
+.bill__preview {
+  position: absolute;
+  right: calc(100% + 22px);
+  bottom: 6px;
+  width: 270px;
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+  box-shadow: 0 22px 44px -14px rgb(12 1 1 / 0.8);
+  animation: part 0.7s var(--out);
+}
+@media (max-width: 1279px) {
+  .bill__preview {
+    display: none;
+  }
+}
 @media (max-width: 899px) {
   .live .bill {
     inset: auto calc(var(--edge) - 4px) 10px;

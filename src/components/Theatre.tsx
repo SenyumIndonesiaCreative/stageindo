@@ -38,6 +38,8 @@ export function Theatre({ lang, onPlay }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [shown, setShown] = useState(0);
   const [closed, setClosed] = useState(true);
+  /** The show whose name on the bill is under the mouse. */
+  const [preview, setPreview] = useState<Show | null>(null);
   const current = useRef(0);
   const born = useRef(0);
 
@@ -172,9 +174,14 @@ export function Theatre({ lang, onPlay }: Props) {
         </section>
 
         <nav className="bill" aria-label={t(copy.nav.shows, lang)}>
-          <ol>
+          {preview && (
+            <span className="bill__preview" key={preview.slug} aria-hidden="true">
+              <Picture {...preview.picture} alt="" sizes="280px" />
+            </span>
+          )}
+          <ol onPointerLeave={() => setPreview(null)}>
             {shows.map((show, index) => (
-              <li key={show.slug}>
+              <li key={show.slug} onPointerEnter={(event) => event.pointerType === 'mouse' && setPreview(show)}>
                 <a href={`#${show.slug}`} aria-current={shown === index + 1 || undefined}>
                   <span>{show.name}</span>
                 </a>
