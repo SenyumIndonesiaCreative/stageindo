@@ -11,8 +11,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
-    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource/rozha-one": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

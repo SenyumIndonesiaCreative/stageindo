@@ -3,8 +3,9 @@
 Stageindo live event portfolio by Senyum Indonesia Creative.
 Published at https://senyumindonesiacreative.github.io/stageindo/ (Indonesian) and `/stageindo/en/` (English).
 
-The stage lamps in the opening photo are the navigation. Each show owns one lamp and one colour, and
-the bar at the bottom of the screen is the lighting desk that holds the same eight lamps.
+The page is a theatre with one velvet curtain. Visitors brush it with the pointer, peek through the
+gap, or pull the rope. It opens on the first photo, closes between the eight shows, and falls once
+more behind the booking form.
 
 ## Run it
 
@@ -25,9 +26,9 @@ written by hand.
 
 | File | Holds |
 | --- | --- |
-| `shows.ts` | The eight shows: title, date, text, colour, lamp position, pictures, film |
-| `photos.ts` | The photo wall, in the order of the light, from red to daylight |
-| `services.ts` | The four services |
+| `shows.ts` | The eight shows: name, date, text, picture, film, and where the curtain parts |
+| `photos.ts` | The photos on the rail, in order |
+| `services.ts` | The four services. Each name is in two halves, because it parts to show a picture |
 | `site.ts` | WhatsApp, email, Instagram and links to the other sites |
 | `copy.ts` | All other words on the page |
 
@@ -42,12 +43,19 @@ screen depends on it.
 
 ### Add a show
 
-1. Copy an entry in `shows.ts` and change its texts, colour and film.
-2. Give it a free lamp: `lamp` is a position in the opening photo, in percent from the left and top.
-3. Fit the title. Every line is stretched to the same length with the width of the typeface, from 62
-   (narrow) to 125 (wide). `size` is the type size in percent of the title's box.
-4. Add `live: { start: 6 }` to let a YouTube film play silently behind the title on large screens,
-   from that second on. Visitors can pause it, and it stays off for anyone who prefers less motion.
+1. Copy an entry in `shows.ts` and change its texts, picture and film.
+2. `split` is where its curtain parts, from 0 (left) to 1 (right). Put it over the subject.
+3. `focus` and `focusNarrow` say which part of the picture stays in view on wide and narrow screens.
+
+All shows have the same size and the same time on stage. Keep it that way: nothing is featured.
+
+## The curtain
+
+`src/lib/curtain.ts` draws the cloth in a WebGL 2 shader, `src/lib/useCurtain.ts` runs it while it is
+on screen, and `src/components/Theatre.tsx` decides when it opens. The scenery only changes while the
+curtain is closed. Visitors who prefer less motion, or whose browser has no WebGL 2, get the same
+content as a plain column without the curtain: everything animated hangs on the `live` class that
+`index.html` sets on the page.
 
 ## Work without internet access to Drive
 

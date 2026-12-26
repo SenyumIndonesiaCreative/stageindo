@@ -1,32 +1,27 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource/rozha-one/latin-400.css';
+@import '@fontsource-variable/outfit/wght.css';
 @import './base.css' layer(components);
-@import './stage.css' layer(components);
-@import './shows.css' layer(components);
+@import './theatre.css' layer(components);
 @import './sections.css' layer(components);
 
 @theme {
-  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
-  --color-ink: #0d0e10;
-  --color-floor: #040404;
-  --color-paper: #ffffff;
+  --font-display: 'Rozha One', 'Bodoni 72', Didot, serif;
+  --font-body: 'Outfit Variable', 'Avenir Next', 'Helvetica Neue', sans-serif;
+  --color-wing: #1b0504;
+  --color-velvet: #7d1210;
+  --color-powder: #f3dcd3;
   --color-red: #e04029;
 }
 
 :root {
-  /* The light that is on. The page's script changes it; at rest it is the brand's red. */
-  --light: #e04029;
-  --edge: clamp(16px, 1.700vw, 32px);
-  --desk: 64px;
+  --edge: clamp(20px, 3.4vw, 60px);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background: var(--color-ink);
+    background: var(--color-wing);
     -webkit-text-size-adjust: 100%;
   }
   html.is-locked {
@@ -34,28 +29,20 @@
   }
   body {
     overflow-x: clip;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font: 400 18px/1.500 var(--font-body);
-    padding-bottom: var(--desk);
+    background: var(--color-wing);
+    color: var(--color-powder);
+    font: 400 18px/1.5 var(--font-body);
+    -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--light);
-    color: var(--color-ink);
+    background: var(--color-red);
+    color: var(--color-wing);
   }
   :focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 3px;
-  }
-  [tabindex='-1']:focus {
-    outline: none;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
   button {
     cursor: pointer;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
   }
 }

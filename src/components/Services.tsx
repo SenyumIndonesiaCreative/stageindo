@@ -1,64 +1,75 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { copy, t } from '../data/copy';
-import { services } from '../data/services';
+import { serviceName, services } from '../data/services';
 import { shows } from '../data/shows';
 import type { Lang, Show } from '../data/types';
 import { ArrowIcon, PlayIcon } from './Icons';
 import { Picture } from './Picture';
 
-/** The four things Stageindo delivers. The beam on the right shows the one in focus. */
+/** Four services as four words. A word parts like a curtain and shows what it means. */
 export function Services({ lang, onPlay }: { lang: Lang; onPlay: (show: Show) => void }) {
-  const [current, setCurrent] = useState(0);
+  const [open, setOpen] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+
+  // Without a mouse, the word in the middle of the screen is the one that opens.
+  useEffect(() => {
+    if (window.matchMedia('(hover: hover)').matches) return;
+    const rows = [...(list.current?.children ?? [])];
+    const watcher = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setOpen(rows.indexOf(entry.target))),
+      { rootMargin: '-46% 0px -46% 0px' },
+    );
+    rows.forEach((row) => watcher.observe(row));
+    return () => watcher.disconnect();
+  }, []);
+
   return (
-    <section
-      className="services"
-      id="layanan"
-      aria-labelledby="layanan-title"
-      style={{ '--c': services[current].light } as React.CSSProperties}
-    >
-      <h2 className="heading services__heading" id="layanan-title" data-reveal>
+    <section className="services" id="layanan" aria-labelledby="layanan-title" data-tone="dark">
+      <h2 className="heading services__title" id="layanan-title">
         {t(copy.services.title, lang)}
       </h2>
-      <ul className="services__list">
+      <ul ref={list}>
         {services.map((service, index) => {
           const { target } = service;
           const film = 'film' in target ? shows.find((show) => show.slug === target.film) : undefined;
+          const [left, right] = service.parts[lang];
           return (
             <li
               key={service.id}
-              data-current={index === current || undefined}
-              data-reveal
-              onPointerEnter={() => setCurrent(index)}
-              onFocus={() => setCurrent(index)}
-              style={{ '--c': service.light } as React.CSSProperties}
+              className="service"
+              data-open={open === index || undefined}
+              onPointerEnter={(event) => event.pointerType === 'mouse' && setOpen(index)}
+              onFocus={() => setOpen(index)}
             >
-              <div className="services__inline">
-                <Picture sources={service.picture.sources} alt={t(service.picture.alt, lang)} focus={service.picture.focus} />
+              <h3 className="service__word" aria-label={serviceName(service, lang)}>
+                <span className="service__left" aria-hidden="true">
+                  {left}
+                  <span className="service__gap">
+                    <Picture {...service.picture} alt="" sizes="30vw" />
+                  </span>
+                </span>
+                <span className="service__right" aria-hidden="true">
+                  {right}
+                </span>
+              </h3>
+              <div className="service__text">
+                <p>{t(service.text, lang)}</p>
+                {film ? (
+                  <button type="button" className="link" onClick={() => onPlay(film)}>
+                    <PlayIcon />
+                    {t(service.example, lang)}
+                  </button>
+                ) : (
+                  <a className="link" href={'href' in target ? target.href : '#top'}>
+                    <ArrowIcon />
+                    {t(service.example, lang)}
+                  </a>
+                )}
               </div>
-              <h3>{t(service.name, lang)}</h3>
-              <p>{t(service.text, lang)}</p>
-              {film ? (
-                <button type="button" className="textlink" onClick={() => onPlay(film)}>
-                  <PlayIcon />
-                  {t(service.example, lang)}
-                </button>
-              ) : (
-                <a className="textlink" href={'href' in target ? target.href : '#top'}>
-                  <ArrowIcon />
-                  {t(service.example, lang)}
-                </a>
-              )}
             </li>
           );
         })}
       </ul>
-      <div className="services__beam" aria-hidden="true">
-        {services.map((service, index) => (
-          <div key={service.id} data-current={index === current || undefined}>
-            <Picture sources={service.picture.sources} alt="" focus={service.picture.focus} sizes="50vw" />
-          </div>
-        ))}
-      </div>
     </section>
   );
 }

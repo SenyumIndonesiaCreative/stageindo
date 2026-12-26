@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { copy, t } from '../data/copy';
-import { lightGroups, photos } from '../data/photos';
+import { photos } from '../data/photos';
 import { site } from '../data/site';
 import type { Lang, Show } from '../data/types';
 import { playerUrl, youtubeUrl } from '../lib/media';
@@ -9,7 +9,6 @@ import { Picture } from './Picture';
 
 interface ModalProps {
   label: string;
-  light: string;
   className: string;
   lang: Lang;
   onClose: () => void;
@@ -17,7 +16,7 @@ interface ModalProps {
   children: ReactNode;
 }
 
-function Modal({ label, light, className, lang, onClose, onKey, children }: ModalProps) {
+function Modal({ label, className, lang, onClose, onKey, children }: ModalProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = dialog.current;
@@ -34,7 +33,6 @@ function Modal({ label, light, className, lang, onClose, onKey, children }: Moda
       ref={dialog}
       className={`modal ${className}`}
       aria-label={label}
-      style={{ '--c': light } as React.CSSProperties}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -56,7 +54,7 @@ export function FilmDialog({ show, lang, onClose }: { show: Show; lang: Lang; on
   const { film } = show;
   const help = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`${t(copy.dialog.helpMessage, lang)} ${show.name}.`)}`;
   return (
-    <Modal label={show.name} light={show.light} className="modal--film" lang={lang} onClose={onClose}>
+    <Modal label={show.name} className="modal--film" lang={lang} onClose={onClose}>
       <div className="modal__screen">
         <iframe
           src={playerUrl(film)}
@@ -96,7 +94,6 @@ export function PhotoDialog({ index, lang, onMove, onClose }: PhotoDialogProps) 
   return (
     <Modal
       label={t(photo.alt, lang)}
-      light={lightGroups.find((group) => group.id === photo.group)?.color ?? '#fff'}
       className="modal--photo"
       lang={lang}
       onClose={onClose}
@@ -112,11 +109,11 @@ export function PhotoDialog({ index, lang, onMove, onClose }: PhotoDialogProps) 
         <strong>{t(photo.caption, lang)}</strong>
       </p>
       <div className="modal__moves">
-        <button type="button" onClick={() => move(-1)}>
+        <button type="button" className="round" onClick={() => move(-1)}>
           <ArrowIcon back />
           <span className="sr-only">{t(copy.dialog.previous, lang)}</span>
         </button>
-        <button type="button" onClick={() => move(1)}>
+        <button type="button" className="round" onClick={() => move(1)}>
           <ArrowIcon />
           <span className="sr-only">{t(copy.dialog.next, lang)}</span>
         </button>

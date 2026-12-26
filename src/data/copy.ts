@@ -9,7 +9,7 @@ export const copy = {
     id: 'Portofolio Stageindo, tim dokumentasi panggung dari Senyum Indonesia Creative di Yogyakarta. Aftermovie, video highlight, foto panggung, dan drone.',
     en: 'The portfolio of Stageindo, the live stage documentation team of Senyum Indonesia Creative in Yogyakarta. Aftermovies, highlight videos, stage photos and drone footage.',
   },
-  skip: { id: 'Langsung ke acara', en: 'Skip to the shows' },
+  skip: { id: 'Lewati tirai, langsung ke foto', en: 'Skip the curtain, go to the photos' },
   hero: {
     lines: { id: ['Konsernya usai.', 'Filmnya tinggal.'], en: ['The show ends.', 'The film stays.'] },
     text: {
@@ -28,42 +28,42 @@ export const copy = {
     photos: { id: 'Foto', en: 'Photos' },
     services: { id: 'Layanan', en: 'Services' },
     contact: { id: 'Pesan tim', en: 'Book us' },
-    lamps: { id: 'Acara, satu lampu per acara', en: 'Shows, one lamp each' },
     home: { id: 'Stageindo, kembali ke atas', en: 'Stageindo, back to top' },
     switch: { id: 'English', en: 'Bahasa Indonesia' },
+    switchShort: { id: 'EN', en: 'ID' },
+  },
+  rope: {
+    hint: { id: 'Tarik', en: 'Pull' },
+    open: { id: 'Tarik talinya, buka tirai', en: 'Pull the rope to open the curtain' },
+    next: { id: 'Tarik talinya, ganti acara', en: 'Pull the rope for the next show' },
+    done: { id: 'Tarik talinya, lanjut ke foto', en: 'Pull the rope to go on to the photos' },
   },
   show: {
     watch: { id: 'Tonton filmnya', en: 'Watch the film' },
     photos: { id: 'Lihat fotonya', en: 'See the photos' },
-    pause: { id: 'Jeda gambar bergerak', en: 'Pause the moving picture' },
-    resume: { id: 'Putar gambar bergerak', en: 'Play the moving picture' },
   },
-  wall: {
-    text: {
-      id: 'Dua belas foto dari konser dan festival, dari merah sampai siang hari.',
-      en: 'Twelve photos from concerts and festivals, from red to daylight.',
-    },
-    all: { id: 'Semua lampu', en: 'All lamps' },
-    filter: { id: 'Warna lampu', en: 'Colour of the light' },
+  rail: {
+    title: { id: 'Dua belas foto, masih bergoyang.', en: 'Twelve photos, still swinging.' },
+    label: { id: 'Foto yang digantung, geser ke samping', en: 'Hanging photos, scroll sideways' },
     open: { id: 'Perbesar', en: 'Enlarge' },
+    next: { id: 'Geser ke kanan', en: 'Move right' },
+    previous: { id: 'Geser ke kiri', en: 'Move left' },
   },
   services: {
-    title: { id: 'Satu malam, empat cara simpan', en: 'One night, kept four ways' },
+    title: { id: 'Satu malam, empat cara simpan.', en: 'One night, kept four ways.' },
   },
-  ticket: {
+  booking: {
+    title: { id: 'Acaramu kapan?', en: 'When is your show?' },
     text: {
-      id: 'Isi tiketnya. Datanya langsung jadi pesan WhatsApp ke tim kami.',
-      en: 'Fill in the ticket. It turns into a WhatsApp message to our team.',
+      id: 'Ceritakan acaranya. Isinya langsung jadi pesan WhatsApp ke tim kami.',
+      en: 'Tell us about it. Your answers turn into a WhatsApp message to our team.',
     },
     name: { id: 'Nama acara', en: 'Name of the event' },
+    nameMissing: { id: 'Tulis dulu nama acaranya.', en: 'Please add the name of the event.' },
     date: { id: 'Tanggal', en: 'Date' },
     city: { id: 'Kota', en: 'City' },
     needs: { id: 'Yang dibutuhkan', en: 'What you need' },
     send: { id: 'Kirim lewat WhatsApp', en: 'Send on WhatsApp' },
-    stubName: { id: 'Nama acaramu', en: 'Your event name' },
-    stubDate: { id: 'Tanggal menyusul', en: 'Date to come' },
-    stubCity: { id: 'kota menyusul', en: 'city to come' },
-    stubBy: { id: 'Difilmkan oleh', en: 'Filmed by' },
     message: {
       id: 'Halo Stageindo, saya mau tanya dokumentasi acara.',
       en: 'Hello Stageindo, I would like to ask about filming an event.',
