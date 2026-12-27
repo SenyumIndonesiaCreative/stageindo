@@ -61,8 +61,11 @@ first picture and the list of shows are still there.
 the icon, and the bars move until the first picture and the fonts are there. Then the five bars open into the
 middle of the wave (`src/lib/wave.ts`) and the red dot flies to the logo. It shows when the page is opened or
 refreshed, but not when the language changes. It never waits longer than `LONGEST`, and any click or key skips
-it. With less motion preferred, or without scripts, the page simply opens. Add `?loader` to the address to see
-it again.
+it. With less motion preferred, or without scripts, the page simply opens.
+
+A new tab, or the first visit of the day, starts with the long version (`src/loader/stage.js`): the s turns
+into a stage and folds back into the wordmark, and the rest is the same. A refresh shows the short one. To see
+one again, add `?loader` or `?loader=long` to the address.
 
 ## Work without internet access to Drive
 

@@ -35,8 +35,9 @@ function loader(): Plugin {
   return {
     name: 'loader',
     transformIndexHtml: (html) => {
-      const code = readFileSync(join(process.cwd(), 'src/loader/loader.js'), 'utf8').replace('__LETTERS__', () => JSON.stringify(LETTERS));
-      return html.replace('<!--loader-->', () => `<script>\n${code}</script>`);
+      const read = (name: string) => readFileSync(join(process.cwd(), 'src/loader', name), 'utf8');
+      const code = read('stage.js') + read('loader.js').replace('__LETTERS__', () => JSON.stringify(LETTERS));
+      return html.replace('<!--loader-->', () => `<script>\n{\n${code}}\n</script>`);
     },
   };
 }
