@@ -55,6 +55,18 @@ around it. The stylesheet decides where the open picture stands: the script meas
 With less motion preferred, the wave stands still and only changes when asked. Without scripts, the
 first picture and the list of shows are still there.
 
+## The loader
+
+`src/loader/loader.js` is written into the page by `vite.config.ts` and runs first. The wordmark folds into
+the icon, and the bars move until the first picture and the fonts are there. Then the five bars open into the
+middle of the wave (`src/lib/wave.ts`) and the red dot flies to the logo. It shows when the page is opened or
+refreshed, but not when the language changes. It never waits longer than `LONGEST`, and any click or key skips
+it. With less motion preferred, or without scripts, the page simply opens.
+
+A new tab, or the first visit of the day, starts with the long version (`src/loader/stage.js`): the s turns
+into a stage and folds back into the wordmark, and the rest is the same. A refresh shows the short one. To see
+one again, add `?loader` or `?loader=long` to the address.
+
 ## Work without internet access to Drive
 
 Put pictures in `dev-media/` (ignored by git), named `<drive id>.jpg` or `yt_<youtube id>_<frame>.jpg`,
