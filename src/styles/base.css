@@ -318,7 +318,7 @@
   }
 }
 
-/* While the loader runs, it draws the logo of the bar itself. */
-[data-loading] .bar .logo {
+/* While the loader runs, it brings the red dot of the i itself. */
+[data-loading] .bar .logo__letters + .logo__dot {
   visibility: hidden;
 }

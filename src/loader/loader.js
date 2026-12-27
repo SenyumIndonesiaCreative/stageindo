@@ -1,5 +1,7 @@
 // The first thing a visitor sees: the wordmark folds into the icon, the bars move while the page loads,
-// and the icon opens into the logo in the bar. Plain script, because it runs before the page's own code.
+// and then the five bars open into the wave of pictures while the red dot flies to the i of the logo.
+// Plain script, because it runs before the page's own code. The wave (src/lib/wave.ts) joins in through
+// window.stageindoLoader.
 (() => {
   const page = document.documentElement;
   const again = new URLSearchParams(location.search).has('loader');
@@ -10,12 +12,14 @@
   } catch {
     // Storage can be blocked. The loader then shows on every page, which is fine.
   }
-  if ((seen && !again) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Opening or refreshing the page shows it; moving between the languages does not.
+  const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if ((seen && !again && !refreshed) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const FOLD = 1.05; // seconds from the wordmark to the icon
   const SHORTEST = 1.35; // the icon is seen for at least a moment
   const LONGEST = 4; // a slow picture never holds the page back longer than this
-  const LEAVE = 0.85; // seconds from the icon to the logo in the bar
+  const LEAVE = 1.15; // seconds from the icon to the wave
   const INK = '#101213';
   const RED = '#e04029';
   const GROUND = [233, 234, 235];
@@ -61,13 +65,9 @@
     return points.map((p) => [(p[0] - b.left) / b.width, (p[1] - b.top) / b.height]);
   };
   // A bar has the cut of the letters: a long curve top left and bottom right, tight corners elsewhere.
-  const barPath = (h) => {
-    const w = BAR;
-    const a = w * 0.8;
-    const b = Math.min(w * 1.35, h * 0.4);
-    const r = w * 0.09;
-    return `M${w - r} 0Q${w} 0 ${w} ${r}L${w} ${h - b}C${w} ${h - b * (1 - C)} ${w - a * (1 - C)} ${h} ${w - a} ${h}L${r} ${h}Q0 ${h} 0 ${h - r}L0 ${b}C0 ${b * (1 - C)} ${a * (1 - C)} 0 ${a} 0Z`;
-  };
+  const cutBar = (w, h, a, b, r) =>
+    `M${w - r} 0Q${w} 0 ${w} ${r}L${w} ${h - b}C${w} ${h - b * (1 - C)} ${w - a * (1 - C)} ${h} ${w - a} ${h}L${r} ${h}Q0 ${h} 0 ${h - r}L0 ${b}C0 ${b * (1 - C)} ${a * (1 - C)} 0 ${a} 0Z`;
+  const barPath = (h) => cutBar(BAR, h, BAR * 0.8, Math.min(BAR * 1.35, h * 0.4), BAR * 0.09);
 
   // The outlines come in this order; a, g, e, d and o are followed by the hole inside them.
   const outlines = __LETTERS__.match(/M[^M]*/g);
@@ -120,8 +120,11 @@
   page.dataset.loading = '';
   const pen = canvas.getContext('2d');
 
-  /** t: how far the fold is, 0 to 1. leave: how far the icon is on its way to the bar. swing: how much the bars move. */
-  const draw = (t, clock, swing, leave, bar) => {
+  /**
+   * t: how far the fold is, 0 to 1. swing: how much the bars move.
+   * leave: how far the icon is on its way to the wave, and to the logo for its dot.
+   */
+  const draw = (t, clock, swing, leave = 0, wave = null, logo = null) => {
     const ratio = Math.min(2, devicePixelRatio || 1);
     const W = canvas.clientWidth;
     const H = canvas.clientHeight;
@@ -131,27 +134,45 @@
     }
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     pen.clearRect(0, 0, W, H);
-    pen.fillStyle = `rgba(${GROUND},${1 - ease(span(leave, 0.4, 0.95))})`;
+    pen.fillStyle = `rgba(${GROUND},${1 - ease(span(leave, 0.3, 0.9))})`;
     pen.fillRect(0, 0, W, H);
 
-    // The wordmark stands in the middle at first, and in the bar at the end.
-    let scale = Math.min((W * 0.62) / WORD.width, 640 / WORD.width);
-    let left = W / 2 - (WORD.width / 2) * scale;
-    let base = H / 2 - (WORD.top + WORD.height / 2) * scale;
-    if (bar) {
-      scale = bar.width / WORD.width;
-      left = bar.left;
-      base = bar.top - WORD.top * scale;
-    }
+    const scale = Math.min((W * 0.62) / WORD.width, 640 / WORD.width);
+    const left = W / 2 - (WORD.width / 2) * scale;
+    const base = H / 2 - (WORD.top + WORD.height / 2) * scale;
     const word = (x, y) => [left + x * scale, base + y * scale];
     const size = Math.min(W, H, 720) / 2600;
     const icon = (x, y) => [W / 2 + (x - 512) * size, H / 2 + (y - 505) * size];
-    const wave = (at) => 1 + swing * (at === 2 ? 0.1 : 0.34) * Math.sin(clock * 7.5 - at * 1.25);
+    const beat = (at) => 1 + swing * (at === 2 ? 0.1 : 0.34) * Math.sin(clock * 7.5 - at * 1.25);
     const slim = (far) => ease(span(t, 0.04 + (5 - far) * 0.02, 0.52 + (5 - far) * 0.02));
     const close = ease(span(t, 0.24, 1));
 
+    const go = ease(leave);
+    if (wave) {
+      // Places and widths move together, so the bars keep their order and never touch.
+      const shade = 1 - ease(span(leave, 0.2, 0.8));
+      wave.bars.forEach((bar, at) => {
+        const [x, y] = icon(512 + (at - 2) * STEP, MIDDLE);
+        const w = mix(BAR * size, bar.w, go);
+        if (at === 0) link.push[0] = (1 - go) * (x - (BAR * size) / 2 - (bar.x - bar.w / 2));
+        if (at === 4) link.push[1] = (1 - go) * (x + (BAR * size) / 2 - (bar.x + bar.w / 2));
+        const h = mix(BARS[at] * beat(at) * size, bar.h, go);
+        const round = Math.min(wave.radius, bar.w / 2);
+        const long = [mix(BAR * 0.8 * size, round, go), mix(Math.min(BAR * 1.35, BARS[at] * 0.4) * size, round, go)];
+        const corner = mix(BAR * 0.09 * size, round, go);
+        pen.save();
+        pen.translate(mix(x, bar.x, go) - w / 2, mix(y, bar.y, go) - h / 2);
+        pen.clip(new Path2D(cutBar(w, h, long[0], long[1], corner)));
+        wave.paint(pen, bar.n, 0, 0, w, h);
+        pen.globalAlpha = shade;
+        pen.fillStyle = INK;
+        pen.fillRect(0, 0, w, h);
+        pen.restore();
+      });
+    }
+
     pen.fillStyle = INK;
-    for (const g of glyphs) {
+    for (const g of wave ? [] : glyphs) {
       const m = slim(g.far);
       const path = new Path2D();
       if (m <= 0) path.addPath(g.exact, new DOMMatrix([scale, 0, 0, scale, left, base]));
@@ -161,7 +182,7 @@
         const x = mix(from[0], to[0], close);
         const y = mix(from[1], to[1], close);
         const z = mix(scale, size, close);
-        const tall = wave(g.at);
+        const tall = beat(g.at);
         const trace = (letter, barX, barY, n) => {
           const px = x + mix((letter[0] - g.x) * scale, (barX - BAR / 2) * z, m);
           const py = y + mix((letter[1] - g.y) * scale, (barY - g.height / 2) * tall * z, m);
@@ -188,15 +209,22 @@
     const full = 1 - ease(span(t, 0, 0.28));
     if (full > 0) disc(word(...WORD.stop), WORD.dot * scale * full);
     const a = word(...WORD.i);
-    const b = icon(512, MIDDLE - 260 * wave(2) - 122);
-    disc([mix(a[0], b[0], close), mix(a[1], b[1], close)], WORD.dot * mix(scale, size, close));
+    const b = icon(512, MIDDLE - 260 * beat(2) - 122);
+    let dot = [mix(a[0], b[0], close), mix(a[1], b[1], close)];
+    let wide = mix(scale, size, close);
+    if (logo) {
+      const small = logo.width / WORD.width;
+      const home = [logo.left + WORD.i[0] * small, logo.top + (WORD.i[1] - WORD.top) * small];
+      dot = [mix(dot[0], home[0], go), mix(dot[1], home[1], go)];
+      wide = mix(wide, small, go);
+    }
+    disc(dot, WORD.dot * wide);
   };
 
-  const ready = () => {
-    const hero = document.querySelector('.hero');
-    const picture = document.querySelector('.wave__frame img');
-    return hero?.dataset.ready !== undefined && document.fonts.status === 'loaded' && (!picture || picture.complete);
-  };
+  // The wave waits with its bars down, then leaves the middle five to the loader until they have landed.
+  const link = { state: 'waiting', push: [0, 0], wave: null };
+  window.stageindoLoader = link;
+  const ready = () => link.wave?.ready() && document.fonts.status === 'loaded';
 
   let start = 0;
   let last = 0;
@@ -206,6 +234,7 @@
   const hold = (event) => event.preventDefault();
   const skip = () => (skipped = true);
   const done = () => {
+    link.state = 'gone';
     canvas.remove();
     delete page.dataset.loading;
     removeEventListener('wheel', hold);
@@ -230,16 +259,23 @@
     if (!leaving && ((time > SHORTEST && ready()) || time > LONGEST)) leaving = time;
     swing = clamp(swing + (time > FOLD && !leaving ? step : -step) / 0.25);
 
-    if (!leaving) draw(span(time, 0.2, FOLD), time, swing, 0);
+    if (!leaving) draw(span(time, 0.2, FOLD), time, swing);
     else {
       const leave = clamp((time - leaving) / LEAVE);
       const logo = document.querySelector('.bar .logo')?.getBoundingClientRect();
-      if (leave >= 1 || !logo) return done();
-      // Someone who comes back halfway down the page lands in a dark part: no flight, only a fade.
-      if (page.dataset.tone === 'dark') {
-        canvas.style.opacity = 1 - leave;
-        draw(1, time, swing, 0);
-      } else draw(1 - leave, time, swing, leave, logo);
+      // The wave draws the same five bars from here on, so taking the canvas away changes nothing.
+      if (link.state === 'landed') return done();
+      if (link.state === 'waiting' && logo && link.wave?.inView()) link.state = 'opening';
+      if (link.state === 'opening') {
+        const { bars, paint, radius } = link.wave;
+        draw(1, time, swing, leave, { bars: bars(now), paint, radius }, logo);
+        if (leave >= 1) link.state = 'landed';
+      } else {
+        // No wave to open into: the page was slow, or someone came back halfway down it.
+        if (leave >= 1) return done();
+        canvas.style.opacity = 1 - ease(leave);
+        draw(1, time, swing);
+      }
     }
     requestAnimationFrame(tick);
   };

@@ -25,8 +25,30 @@ interface Options {
 interface Bar {
   n: number;
   x: number;
+  y: number;
   w: number;
   h: number;
+}
+
+/** What the wave gives the loader (src/loader/loader.js), so that the icon's five bars can open into it. */
+interface LoaderLink {
+  state: 'waiting' | 'opening' | 'landed' | 'gone';
+  /** How far the outer bars on the left and on the right still have to go, so the wave grows out of the icon. */
+  push: [number, number];
+  wave: {
+    ready: () => boolean;
+    inView: () => boolean;
+    radius: number;
+    /** The middle five bars as they stand on the screen. */
+    bars: (time: number) => Bar[];
+    paint: (pen: CanvasRenderingContext2D, n: number, x: number, y: number, w: number, h: number) => void;
+  } | null;
+}
+
+declare global {
+  interface Window {
+    stageindoLoader?: LoaderLink;
+  }
 }
 
 /** Tries each address in turn, the way Picture does. */
@@ -81,6 +103,9 @@ export function createWave({ canvas, frame, pictures, onChange, onOpen }: Option
   let speed = 0;
   let current = 0;
   let intro = calm ? 1 : 0;
+  const loader = window.stageindoLoader;
+  // The bars that the loader brings along are at full size from the start.
+  let brought = false;
   let frameId = 0;
   let last = 0;
   let idle = 0;
@@ -129,12 +154,12 @@ export function createWave({ canvas, frame, pictures, onChange, onOpen }: Option
       const open = openness(distance);
       // Bars far from the frame rise later when the page arrives.
       const arrive = clamp(intro * 2.2 - distance * 0.075, 0, 1);
-      const risen = 1 - (1 - arrive) ** 4;
+      const risen = brought && Math.abs(n) <= 2 ? 1 : 1 - (1 - arrive) ** 4;
       const level = 0.5 + 0.5 * Math.sin(n * 2.399 + (calm ? 0 : time / 1500)) * Math.sin(n * 1.17 - (calm ? 0 : time / 2300));
       const quiet = 0.2 + 0.42 * Math.exp(-distance * 0.1) * (0.45 + 0.75 * level);
       const lift = distance < 1 ? 1 - distance : 0;
       const tall = quiet + (1 - quiet) * lift * lift * (3 - 2 * lift);
-      return { n, x: 0, w: sliver + (full.w - sliver) * open * (0.02 + 0.98 * risen), h: full.h * tall * risen };
+      return { n, x: 0, y: height / 2, w: sliver + (full.w - sliver) * open * (0.02 + 0.98 * risen), h: full.h * tall * risen };
     };
     const middle = [size(floor), size(floor + 1)];
     // The point between the two middle bars that stays at the frame while the row moves.
@@ -143,14 +168,14 @@ export function createWave({ canvas, frame, pictures, onChange, onOpen }: Option
     middle[1].x = middle[0].x + middle[0].w / 2 + GAP + middle[1].w / 2;
     const row = [...middle];
     let left = middle[0];
-    while (left.x - left.w / 2 > 0 && row.length < 400) {
+    while ((left.x - left.w / 2 > 0 || (brought && left.n > -2)) && row.length < 400) {
       const bar = size(left.n - 1);
       bar.x = left.x - left.w / 2 - GAP - bar.w / 2;
       row.unshift(bar);
       left = bar;
     }
     let right = middle[1];
-    while (right.x + right.w / 2 < width && row.length < 400) {
+    while ((right.x + right.w / 2 < width || (brought && right.n < 2)) && row.length < 400) {
       const bar = size(right.n + 1);
       bar.x = right.x + right.w / 2 + GAP + bar.w / 2;
       row.push(bar);
@@ -165,32 +190,38 @@ export function createWave({ canvas, frame, pictures, onChange, onOpen }: Option
     bars = row;
   };
 
+  /** One bar of picture, or plain grey while the picture is on its way. The caller sets the shape. */
+  const paint = (pen: CanvasRenderingContext2D, n: number, x: number, y: number, wide: number, tall: number) => {
+    const index = mod(n, count);
+    const tile = tiles[index];
+    if (!tile) {
+      pen.fillStyle = '#cfd2d4';
+      pen.fillRect(x, y, wide, tall);
+      return;
+    }
+    const w = Math.min(wide, full.w);
+    const h = Math.min(tall, full.h);
+    // A sliver shows the subject of its picture, not the middle of it.
+    const [focus] = focusOf(pictures[index], width < 1024);
+    const from = clamp(focus * full.w - w / 2, 0, full.w - w);
+    pen.drawImage(tile, from * ratio, ((full.h - h) / 2) * ratio, w * ratio, h * ratio, x, y, wide, tall);
+  };
+
   const draw = (time: number) => {
     if (!width) return;
     layout(time);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     context.clearRect(0, 0, width, height);
     for (const bar of bars) {
-      if (bar.h < 0.5) continue;
-      const index = mod(bar.n, count);
-      const x = bar.x - bar.w / 2;
-      const y = (height - bar.h) / 2;
+      if (bar.h < 0.5 || (loader?.state === 'opening' && Math.abs(bar.n) <= 2)) continue;
+      const push = loader?.state === 'opening' ? loader.push[bar.n < 0 ? 0 : 1] : 0;
+      const x = bar.x - bar.w / 2 + push;
+      const y = bar.y - bar.h / 2;
       context.save();
       context.beginPath();
       context.roundRect(x, y, bar.w, bar.h, Math.min(RADIUS, bar.w / 2));
       context.clip();
-      const tile = tiles[index];
-      if (tile) {
-        const w = Math.min(bar.w, full.w);
-        const h = Math.min(bar.h, full.h);
-        // A sliver shows the subject of its picture, not the middle of it.
-        const [focus] = focusOf(pictures[index], width < 1024);
-        const from = clamp(focus * full.w - w / 2, 0, full.w - w);
-        context.drawImage(tile, from * ratio, ((full.h - h) / 2) * ratio, w * ratio, h * ratio, x, y, bar.w, bar.h);
-      } else {
-        context.fillStyle = '#cfd2d4';
-        context.fillRect(x, y, bar.w, bar.h);
-      }
+      paint(context, bar.n, x, y, bar.w, bar.h);
       context.restore();
     }
   };
@@ -207,6 +238,7 @@ export function createWave({ canvas, frame, pictures, onChange, onOpen }: Option
     frameId = requestAnimationFrame(step);
     const dt = Math.min(0.032, last ? (time - last) / 1000 : 0.016);
     last = time;
+    if (loader?.state === 'waiting') return;
     if (intro < 1) intro = Math.min(1, intro + dt / 1.7);
     near += ((pointer && !drag ? 1 : 0) - near) * Math.min(1, dt * 7);
     if (calm) {
@@ -307,6 +339,26 @@ export function createWave({ canvas, frame, pictures, onChange, onOpen }: Option
   });
   watcher.observe(canvas);
 
+  if (loader && !calm)
+    loader.wave = {
+      ready: () => tiles[0] !== undefined,
+      inView: () => {
+        const box = frame.getBoundingClientRect();
+        return width > 0 && box.top >= 0 && box.top < window.innerHeight * 0.9;
+      },
+      radius: RADIUS,
+      bars: (time) => {
+        brought = true;
+        layout(time);
+        // The browser puts a canvas on whole pixels, so the bars that stand in for it go there too.
+        const box = canvas.getBoundingClientRect();
+        const left = Math.round(box.left * ratio) / ratio;
+        const top = Math.round(box.top * ratio) / ratio;
+        return bars.filter((bar) => Math.abs(bar.n) <= 2).map((bar) => ({ ...bar, x: bar.x + left, y: bar.y + top }));
+      },
+      paint,
+    };
+
   let gone = false;
   pictures.forEach((picture, index) =>
     load(picture, `${Math.round(frame.offsetWidth * 1.3)}px`, (image) => {
@@ -321,6 +373,7 @@ export function createWave({ canvas, frame, pictures, onChange, onOpen }: Option
     to: (index) => move(mod(index - Math.round(target) + count / 2, count) - count / 2),
     destroy: () => {
       gone = true;
+      if (loader) loader.wave = null;
       cancelAnimationFrame(frameId);
       resize.disconnect();
       watcher.disconnect();

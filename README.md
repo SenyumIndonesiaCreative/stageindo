@@ -58,9 +58,11 @@ first picture and the list of shows are still there.
 ## The loader
 
 `src/loader/loader.js` is written into the page by `vite.config.ts` and runs first. The wordmark folds into
-the icon, the bars move until the first picture and the fonts are there, and the icon opens into the logo in
-the bar. It shows once per visit, never waits longer than `LONGEST`, and any click or key skips it. With less
-motion preferred, or without scripts, the page simply opens. Add `?loader` to the address to see it again.
+the icon, and the bars move until the first picture and the fonts are there. Then the five bars open into the
+middle of the wave (`src/lib/wave.ts`) and the red dot flies to the logo. It shows when the page is opened or
+refreshed, but not when the language changes. It never waits longer than `LONGEST`, and any click or key skips
+it. With less motion preferred, or without scripts, the page simply opens. Add `?loader` to the address to see
+it again.
 
 ## Work without internet access to Drive
 
