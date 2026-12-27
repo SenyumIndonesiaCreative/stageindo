@@ -7,7 +7,7 @@ const { head, languages, render } = await import(pathToFileURL('dist-ssr/entry-s
 
 const assets = await readdir('dist/assets');
 const fonts = assets
-  .filter((name) => /^(rozha-one-latin-400|outfit-latin-wght)-normal.*\.woff2$/.test(name))
+  .filter((name) => /^mona-sans-latin-wdth-normal.*\.woff2$/.test(name))
   .map((name) => `<link rel="preload" href="/stageindo/assets/${name}" as="font" type="font/woff2" crossorigin />`)
   .join('\n    ');
 

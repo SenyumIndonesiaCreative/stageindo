@@ -9,18 +9,16 @@ export const copy = {
     id: 'Portofolio Stageindo, tim dokumentasi panggung dari Senyum Indonesia Creative di Yogyakarta. Aftermovie, video highlight, foto panggung, dan drone.',
     en: 'The portfolio of Stageindo, the live stage documentation team of Senyum Indonesia Creative in Yogyakarta. Aftermovies, highlight videos, stage photos and drone footage.',
   },
-  skip: { id: 'Lewati tirai, langsung ke foto', en: 'Skip the curtain, go to the photos' },
+  skip: { id: 'Langsung ke daftar acara', en: 'Skip to the list of shows' },
   hero: {
     lines: { id: ['Konsernya usai.', 'Filmnya tinggal.'], en: ['The show ends.', 'The film stays.'] },
     text: {
       id: 'Stageindo memfilmkan dan memotret konser, festival, dan acara panggung di Indonesia. Bagian dari Senyum Indonesia Creative, Yogyakarta.',
       en: 'Stageindo films and photographs concerts, festivals and stage events across Indonesia. Part of Senyum Indonesia Creative, Yogyakarta.',
     },
-    action: { id: 'Lihat delapan acara', en: 'See the eight shows' },
-    stageAlt: {
-      id: 'Panggung JogjaROCKarta, puluhan lampu sorot menyala di atas band',
-      en: 'The JogjaROCKarta stage with dozens of spotlights lit above the band',
-    },
+    label: { id: 'Delapan acara, geser untuk berpindah', en: 'Eight shows, drag to move between them' },
+    next: { id: 'Acara berikutnya', en: 'Next show' },
+    previous: { id: 'Acara sebelumnya', en: 'Previous show' },
   },
   nav: {
     label: { id: 'Navigasi', en: 'Navigation' },
@@ -32,22 +30,27 @@ export const copy = {
     switch: { id: 'English', en: 'Bahasa Indonesia' },
     switchShort: { id: 'EN', en: 'ID' },
   },
-  rope: {
-    hint: { id: 'Tarik', en: 'Pull' },
-    open: { id: 'Tarik talinya, buka tirai', en: 'Pull the rope to open the curtain' },
-    next: { id: 'Tarik talinya, ganti acara', en: 'Pull the rope for the next show' },
-    done: { id: 'Tarik talinya, lanjut ke foto', en: 'Pull the rope to go on to the photos' },
+  /** One sentence. Each piece of text is followed by a picture, except the last. */
+  statement: {
+    id: ['Kami berdiri di antara', 'panggung dan', 'penonton, lalu pulang membawa film, foto, dan', 'gambar dari udara.'],
+    en: ['We stand between the', 'stage and the', 'crowd, and go home with films, photos and', 'footage from the air.'],
   },
-  show: {
+  shows: {
+    title: { id: 'Delapan acara', en: 'Eight shows' },
     watch: { id: 'Tonton filmnya', en: 'Watch the film' },
     photos: { id: 'Lihat fotonya', en: 'See the photos' },
   },
-  rail: {
-    title: { id: 'Dua belas foto, masih bergoyang.', en: 'Twelve photos, still swinging.' },
-    label: { id: 'Foto yang digantung, geser ke samping', en: 'Hanging photos, scroll sideways' },
+  photos: {
+    title: { id: 'Dua belas foto', en: 'Twelve photos' },
+    text: {
+      id: 'Mundur sampai tribun, atau maju ke barisan depan.',
+      en: 'Step back to the stands, or come up to the front row.',
+    },
+    zoom: { id: 'Jarak pandang', en: 'Viewing distance' },
+    far: { id: 'Jauh', en: 'Far' },
+    near: { id: 'Dekat', en: 'Near' },
+    steps: { id: ['Tribun', 'Tengah', 'Barisan depan'], en: ['The stands', 'The middle', 'The front row'] },
     open: { id: 'Perbesar', en: 'Enlarge' },
-    next: { id: 'Geser ke kanan', en: 'Move right' },
-    previous: { id: 'Geser ke kiri', en: 'Move left' },
   },
   services: {
     title: { id: 'Satu malam, empat cara simpan.', en: 'One night, kept four ways.' },

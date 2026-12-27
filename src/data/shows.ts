@@ -1,14 +1,10 @@
 import type { Show } from './types';
 
-/**
- * The eight shows, in the order the curtain opens on them. To add a show, copy an entry. split is
- * where its curtain parts, 0 to 1 from the left.
- */
+/** The eight shows, in the order of the brief. To add a show, copy an entry. */
 export const shows: Show[] = [
   {
     slug: 'deep-purple',
     name: 'Deep Purple',
-    split: 0.58,
     where: { id: 'Solo, 10 Maret 2023', en: 'Solo, 10 March 2023' },
     text: {
       id: 'World Tour 2023 di Edutorium UMS, Solo, 10 Maret 2023. Film dokumentasi resmi untuk Rajawali Indonesia.',
@@ -28,7 +24,6 @@ export const shows: Show[] = [
   {
     slug: 'westlife',
     name: 'Westlife',
-    split: 0.34,
     where: { id: 'Candi Prambanan, 2022', en: 'Prambanan Temple, 2022' },
     text: {
       id: 'The Wild Dreams Tour 2022 di Candi Prambanan. Film dokumentasi resmi untuk Rajawali Indonesia.',
@@ -48,7 +43,6 @@ export const shows: Show[] = [
   {
     slug: 'dream-theater',
     name: 'Dream Theater',
-    split: 0.62,
     where: { id: 'Ancol, 12 Mei 2023', en: 'Ancol, 12 May 2023' },
     text: {
       id: 'Perhentian terakhir Top of the World Tour di Ecopark Ancol, Jakarta, 12 Mei 2023. Aftermovie resmi untuk Rajawali Indonesia.',
@@ -68,7 +62,6 @@ export const shows: Show[] = [
   {
     slug: 'diana-krall',
     name: 'Diana Krall',
-    split: 0.4,
     where: { id: 'Jakarta, 2024', en: 'Jakarta, 2024' },
     text: {
       id: 'Live in Jakarta 2024. Video highlight untuk Rajawali Indonesia.',
@@ -88,7 +81,6 @@ export const shows: Show[] = [
   {
     slug: 'pesta-bergoyang',
     name: 'Pesta Bergoyang',
-    split: 0.5,
     where: { id: 'Surabaya, 2024', en: 'Surabaya, 2024' },
     text: {
       id: 'Surabaya, 2024. Video dokumentasi untuk Pesta Bergoyang.',
@@ -107,7 +99,6 @@ export const shows: Show[] = [
   {
     slug: 'neverland',
     name: 'Neverland',
-    split: 0.5,
     where: { id: 'Malang, 2026', en: 'Malang, 2026' },
     text: {
       id: 'Malang, 2026. Aftermovie, foto panggung, dan drone untuk Neverland.',
@@ -127,7 +118,6 @@ export const shows: Show[] = [
   {
     slug: 'prambanan-jazz',
     name: 'Prambanan Jazz',
-    split: 0.36,
     where: { id: 'Hari keempat, 2023', en: 'Day four, 2023' },
     text: {
       id: 'Hari keempat Prambanan Jazz Festival 2023. Aftermovie resmi.',
@@ -146,11 +136,10 @@ export const shows: Show[] = [
   {
     slug: 'jogjarockarta',
     name: 'JogjaROCKarta',
-    split: 0.64,
     where: { id: 'Yogyakarta', en: 'Yogyakarta' },
     text: {
-      id: 'Foto panggung dan penonton di Yogyakarta. Foto panggung di layar pertama halaman ini juga dari sini.',
-      en: 'Stage and crowd photos in Yogyakarta. The stage on the first screen of this page is from here too.',
+      id: 'Foto panggung dan penonton di Yogyakarta.',
+      en: 'Stage and crowd photos in Yogyakarta.',
     },
     picture: {
       sources: [{ kind: 'drive', id: '1o-jEyuDw4cy4bgMBSIrcrAUwIT2PoQz5' }],

@@ -1,33 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { copy, t } from '../data/copy';
 import type { Lang } from '../data/types';
 import { Logo } from './Logo';
 
-/** The bar takes its colour from the section behind it, marked with data-tone. */
+/** The bar also dims the house lights: the page takes the tone of the section in its middle. */
 export function Header({ lang, other }: { lang: Lang; other: { lang: Lang; href: string } }) {
-  const [tone, setTone] = useState('stage');
   useEffect(() => {
+    const page = document.documentElement;
     const watcher = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setTone((entry.target as HTMLElement).dataset.tone ?? 'stage');
+        for (const entry of entries) if (entry.isIntersecting) page.dataset.tone = (entry.target as HTMLElement).dataset.tone;
       },
-      { rootMargin: '-40px 0px -100% 0px' },
+      { rootMargin: '-55% 0px -45% 0px' },
     );
-    const update = () => {
-      watcher.disconnect();
-      document.querySelectorAll('[data-tone]').forEach((section) => watcher.observe(section));
-    };
-    update();
+    document.querySelectorAll('[data-tone]:not(html)').forEach((section) => watcher.observe(section));
     return () => watcher.disconnect();
   }, []);
 
   return (
-    <div className="bar" data-on={tone}>
+    <div className="bar">
       <a className="bar__home" href="#top" aria-label={t(copy.nav.home, lang)}>
         <Logo />
       </a>
       <nav className="bar__links" aria-label={t(copy.nav.label, lang)}>
-        <a className="bar__wide" href="#deep-purple">
+        <a className="bar__wide" href="#acara">
           {t(copy.nav.shows, lang)}
         </a>
         <a className="bar__wide" href="#foto">

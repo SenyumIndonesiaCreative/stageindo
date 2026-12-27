@@ -1,14 +1,9 @@
 import { useRef, useState } from 'react';
 import { copy, t } from '../data/copy';
-import { photos } from '../data/photos';
 import { serviceName, services } from '../data/services';
 import { site } from '../data/site';
 import type { Lang, ServiceId } from '../data/types';
-import { smooth, useCurtain } from '../lib/useCurtain';
 import { Logo } from './Logo';
-import { Picture } from './Picture';
-
-const [hall] = photos;
 
 function longDate(value: string, lang: Lang): string {
   const date = new Date(`${value}T00:00:00`);
@@ -16,10 +11,8 @@ function longDate(value: string, lang: Lang): string {
   return new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
 
-/** The curtain falls on the last photo, and the booking form stands in front of it. */
+/** The booking form, which writes a WhatsApp message, and the footer. */
 export function Finale({ lang, other }: { lang: Lang; other: { lang: Lang; href: string } }) {
-  const section = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
   const nameField = useRef<HTMLInputElement>(null);
   const [name, setName] = useState('');
   const [missing, setMissing] = useState(false);
@@ -28,11 +21,6 @@ export function Finale({ lang, other }: { lang: Lang; other: { lang: Lang; href:
   const [needs, setNeeds] = useState<ServiceId[]>([]);
   const c = copy.booking;
   const f = copy.footer;
-
-  useCurtain(section, canvas, () => {
-    const position = -section.current!.getBoundingClientRect().top / window.innerHeight;
-    return { open: 1 - smooth(0.02, 0.52, position), split: 0.5, peek: 0 };
-  });
 
   const send = () => {
     if (!name.trim()) {
@@ -52,15 +40,10 @@ export function Finale({ lang, other }: { lang: Lang; other: { lang: Lang; href:
   };
 
   return (
-    <section className="finale" ref={section} data-tone="finale" aria-labelledby="kontak-title">
-      <div className="finale__stage" aria-hidden="true">
-        <Picture sources={[{ kind: 'drive', id: hall.id }]} alt="" focus="50% 40%" />
-        <canvas ref={canvas} />
-      </div>
-      <div className="finale__front">
+    <section className="finale" data-tone="dark" aria-labelledby="kontak-title">
         <div className="booking" id="kontak">
           <div>
-            <h2 className="booking__title" id="kontak-title">
+            <h2 className="heading" id="kontak-title">
               {t(c.title, lang)}
             </h2>
             <p className="booking__text">{t(c.text, lang)}</p>
@@ -159,7 +142,6 @@ export function Finale({ lang, other }: { lang: Lang; other: { lang: Lang; href:
             <p>© 2026 Senyum Indonesia Creative, Yogyakarta</p>
           </div>
         </footer>
-      </div>
     </section>
   );
 }

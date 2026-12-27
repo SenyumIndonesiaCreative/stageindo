@@ -3,9 +3,9 @@
 Stageindo live event portfolio by Senyum Indonesia Creative.
 Published at https://senyumindonesiacreative.github.io/stageindo/ (Indonesian) and `/stageindo/en/` (English).
 
-The page is a theatre with one velvet curtain. Visitors brush it with the pointer, peek through the
-gap, or pull the rope. It opens on the first photo, closes between the eight shows, and falls once
-more behind the booking form.
+The first screen is a sound wave made of the eight shows. Every bar is a sliver of a picture. Drag the
+wave, click a bar or use the arrow keys, and the bar at the frame opens to the whole picture. The rest
+of the page follows the same idea: narrow things open up when someone turns to them.
 
 ## Run it
 
@@ -26,8 +26,8 @@ written by hand.
 
 | File | Holds |
 | --- | --- |
-| `shows.ts` | The eight shows: name, date, text, picture, film, and where the curtain parts |
-| `photos.ts` | The photos on the rail, in order |
+| `shows.ts` | The eight shows: name, date, text, picture and film |
+| `photos.ts` | The twelve photos, in order |
 | `services.ts` | The four services. Each name is in two halves, because it parts to show a picture |
 | `site.ts` | WhatsApp, email, Instagram and links to the other sites |
 | `copy.ts` | All other words on the page |
@@ -38,24 +38,21 @@ Pictures come from Google Drive or from the stills of a YouTube film, by id. A D
 shared as **Anyone with the link: Viewer**. The id is the long part of the sharing link:
 `drive.google.com/file/d/THIS_PART/view`. When a picture cannot load, its description takes its place.
 
-Only the opening stage photo is stored in the repository, in `src/assets`, because the whole first
-screen depends on it.
-
 ### Add a show
 
 1. Copy an entry in `shows.ts` and change its texts, picture and film.
-2. `split` is where its curtain parts, from 0 (left) to 1 (right). Put it over the subject.
-3. `focus` and `focusNarrow` say which part of the picture stays in view on wide and narrow screens.
+2. `focus` and `focusNarrow` say which part of the picture stays in view on wide and narrow screens.
+   `focus` is also the strip that shows while the bar is still a sliver.
 
-All shows have the same size and the same time on stage. Keep it that way: nothing is featured.
+All shows have the same size and the same place in the wave, which has no end. Keep it that way: nothing is
+featured.
 
-## The curtain
+## The wave
 
-`src/lib/curtain.ts` draws the cloth in a WebGL 2 shader, `src/lib/useCurtain.ts` runs it while it is
-on screen, and `src/components/Theatre.tsx` decides when it opens. The scenery only changes while the
-curtain is closed. Visitors who prefer less motion, or whose browser has no WebGL 2, get the same
-content as a plain column without the curtain: everything animated hangs on the `live` class that
-`index.html` sets on the page.
+`src/lib/wave.ts` draws the wave on a canvas, and `src/components/Hero.tsx` holds the words and buttons
+around it. The stylesheet decides where the open picture stands: the script measures `.wave__frame`.
+With less motion preferred, the wave stands still and only changes when asked. Without scripts, the
+first picture and the list of shows are still there.
 
 ## Work without internet access to Drive
 

@@ -19,8 +19,6 @@ export interface ShowPicture {
 export interface Show {
   slug: string;
   name: string;
-  /** Where its curtain parts, 0 to 1 from the left. */
-  split: number;
   /** Short place and date. */
   where: Localized;
   text: Localized;
@@ -41,7 +39,7 @@ export type ServiceId = 'aftermovie' | 'highlight' | 'photo' | 'drone';
 
 export interface Service {
   id: ServiceId;
-  /** The name in two halves. They part like a curtain and show the picture. */
+  /** The name in two halves. They part and show the picture. */
   parts: Record<Lang, [string, string]>;
   text: Localized;
   example: Localized;

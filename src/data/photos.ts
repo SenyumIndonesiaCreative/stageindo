@@ -1,7 +1,7 @@
 import type { Photo } from './types';
 
 /**
- * The photos on the rail, in order. Performers are named only where the name can be read in the
+ * The photos, in order. Performers are named only where the name can be read in the
  * photo or its file name.
  */
 export const photos: Photo[] = [

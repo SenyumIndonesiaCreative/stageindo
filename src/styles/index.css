@@ -1,27 +1,54 @@
 @import 'tailwindcss';
-@import '@fontsource/rozha-one/latin-400.css';
-@import '@fontsource-variable/outfit/wght.css';
+@import '@fontsource-variable/mona-sans/wdth.css';
 @import './base.css' layer(components);
-@import './theatre.css' layer(components);
 @import './sections.css' layer(components);
 
 @theme {
-  --font-display: 'Rozha One', 'Bodoni 72', Didot, serif;
-  --font-body: 'Outfit Variable', 'Avenir Next', 'Helvetica Neue', sans-serif;
-  --color-wing: #1b0504;
-  --color-velvet: #7d1210;
-  --color-powder: #f3dcd3;
+  --font-sans: 'Mona Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --color-red: #e04029;
 }
 
+/* Registered, so the whole page can fade between its two tones. */
+@property --ground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e9eaeb;
+}
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #141617;
+}
+@property --muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5b6063;
+}
+
 :root {
-  --edge: clamp(20px, 3.4vw, 60px);
+  --ground: #e9eaeb;
+  --ink: #141617;
+  --muted: #5b6063;
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --edge: clamp(20px, 2.8vw, 48px);
+  --bar: 76px;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    --ground 0.9s ease,
+    --ink 0.9s ease,
+    --muted 0.9s ease;
+}
+[data-tone='dark']:root,
+.modal {
+  --ground: #101213;
+  --ink: #eceeef;
+  --muted: #9ba1a4;
 }
 
 @layer base {
   html {
-    background: var(--color-wing);
+    background: var(--ground);
+    scroll-padding-top: var(--bar);
     -webkit-text-size-adjust: 100%;
   }
   html.is-locked {
@@ -29,14 +56,14 @@
   }
   body {
     overflow-x: clip;
-    background: var(--color-wing);
-    color: var(--color-powder);
-    font: 400 18px/1.5 var(--font-body);
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 17px/1.5 var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--color-red);
-    color: var(--color-wing);
+    background: var(--ink);
+    color: var(--ground);
   }
   :focus-visible {
     outline: 2px solid currentColor;
@@ -44,5 +71,10 @@
   }
   button {
     cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
