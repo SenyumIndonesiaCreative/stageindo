@@ -35,8 +35,12 @@ export const copy = {
   },
   /** One sentence. Each piece of text is followed by a picture, except the last. */
   statement: {
-    id: ['Saat', 'lampu menyala dan', 'penonton ikut bernyanyi, kami sudah di posisi: di depan panggung, di tribun, dan', 'di\u00a0udara.'],
-    en: ['When the', 'lights come up and the', 'crowd sings back, we are already in position: at the barrier, in the stands and', 'in\u00a0the\u00a0air.'],
+    id: ['Di balik setiap', 'panggung, ada', 'cerita yang layak dikenang.'],
+    en: ['Behind every', 'stage, there is a', 'story worth remembering.'],
+  },
+  statementText: {
+    id: 'Stageindo mengabadikan energi, atmosfer, dan momen melalui perspektif visual yang melampaui dokumentasi.',
+    en: 'Stageindo captures the energy, atmosphere, and moments through a visual perspective that goes beyond documentation.',
   },
   shows: {
     title: { id: 'Kami ada di sana.', en: 'We were there.' },

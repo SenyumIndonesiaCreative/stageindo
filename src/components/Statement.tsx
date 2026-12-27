@@ -1,15 +1,14 @@
 import { useEffect, useRef } from 'react';
-import { copy } from '../data/copy';
+import { copy, t } from '../data/copy';
 import type { Lang, MediaSource } from '../data/types';
 import { Picture } from './Picture';
 
 const pictures: { source: MediaSource; focus: string }[] = [
   { source: { kind: 'drive', id: '1oKlydnTZ38GvTyjpxITPvHhZ1FPLrrVp' }, focus: '50% 50%' },
   { source: { kind: 'drive', id: '1o-jEyuDw4cy4bgMBSIrcrAUwIT2PoQz5' }, focus: '50% 30%' },
-  { source: { kind: 'drive', id: '1_pUDLzhj6RuNgU0f6Ogx-k_D43pQqr1a' }, focus: '50% 60%' },
 ];
 
-/** What the team does, in one sentence. Its pictures open as the sentence is reached. */
+/** Why the team does it, in one sentence and a note. Its pictures open as the sentence is reached. */
 export function Statement({ lang }: { lang: Lang }) {
   const text = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -30,7 +29,7 @@ export function Statement({ lang }: { lang: Lang }) {
 
   return (
     <section className="statement" data-tone="light">
-      <p ref={text}>
+      <p className="statement__line" ref={text}>
         {copy.statement[lang].map((part, index) => (
           <span key={part}>
             {part}{' '}
@@ -42,6 +41,7 @@ export function Statement({ lang }: { lang: Lang }) {
           </span>
         ))}
       </p>
+      <p className="statement__text">{t(copy.statementText, lang)}</p>
     </section>
   );
 }

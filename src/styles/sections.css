@@ -138,7 +138,8 @@
 .statement {
   padding: clamp(110px, 17vw, 270px) var(--edge) clamp(110px, 15vw, 240px);
 }
-.statement p {
+.statement__line {
+  text-wrap: balance;
   max-width: 21em;
   font-size: clamp(31px, 5vw, 92px);
   font-weight: 500;
@@ -146,9 +147,23 @@
   letter-spacing: -0.04em;
 }
 @media (min-width: 900px) {
-  .statement p {
+  .statement__line {
     margin-left: 12vw;
     max-width: 14.6em;
+  }
+}
+.statement__text {
+  max-width: 34em;
+  margin-top: clamp(28px, 3.2vw, 56px);
+  color: var(--muted);
+  font-size: clamp(18px, 1.55vw, 27px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .statement__text {
+    margin-left: 12vw;
   }
 }
 .statement__picture {
