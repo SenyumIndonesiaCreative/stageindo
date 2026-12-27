@@ -32,6 +32,10 @@
   color: var(--muted);
   text-wrap: pretty;
 }
+.hero__text p:first-child {
+  margin-bottom: 6px;
+  color: var(--ink);
+}
 .wave {
   display: grid;
   align-content: space-between;
@@ -115,7 +119,7 @@
 }
 @media (max-width: 899px) {
   .hero {
-    --frame-h: clamp(220px, 42dvh, 440px);
+    --frame-h: clamp(220px, 37dvh, 440px);
     --frame-w: min(74vw, var(--frame-h) * 1.2);
     --frame-left: calc(var(--edge) + 26px);
   }
@@ -138,8 +142,7 @@
 .statement {
   padding: clamp(110px, 17vw, 270px) var(--edge) clamp(110px, 15vw, 240px);
 }
-.statement__line {
-  text-wrap: balance;
+.statement p {
   max-width: 21em;
   font-size: clamp(31px, 5vw, 92px);
   font-weight: 500;
@@ -147,23 +150,9 @@
   letter-spacing: -0.04em;
 }
 @media (min-width: 900px) {
-  .statement__line {
+  .statement p {
     margin-left: 12vw;
     max-width: 14.6em;
-  }
-}
-.statement__text {
-  max-width: 34em;
-  margin-top: clamp(28px, 3.2vw, 56px);
-  color: var(--muted);
-  font-size: clamp(18px, 1.55vw, 27px);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-@media (min-width: 900px) {
-  .statement__text {
-    margin-left: 12vw;
   }
 }
 .statement__picture {

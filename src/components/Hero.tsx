@@ -45,7 +45,11 @@ export function Hero({ lang, onPlay }: { lang: Lang; onPlay: OnPlay }) {
             <span key={line}>{line}</span>
           ))}
         </h1>
-        <p className="hero__text">{t(copy.hero.text, lang)}</p>
+        <div className="hero__text">
+          {copy.hero.text[lang].map((part) => (
+            <p key={part}>{part}</p>
+          ))}
+        </div>
       </div>
       <div
         className="wave"

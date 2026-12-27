@@ -16,8 +16,14 @@ export const copy = {
       en: ['The show is over.', 'The memories keep living.'],
     },
     text: {
-      id: 'Film dan foto untuk konser, festival, dan pertunjukan langsung. Stageindo berbasis di Yogyakarta, bagian dari Senyum Indonesia Creative.',
-      en: 'Films and photographs of concerts, festivals and live shows. Stageindo is based in Yogyakarta, part of Senyum Indonesia Creative.',
+      id: [
+        'Di balik setiap panggung, ada cerita yang layak dikenang.',
+        'Stageindo mengabadikan energi, atmosfer, dan momen melalui perspektif visual yang melampaui dokumentasi.',
+      ],
+      en: [
+        'Behind every stage, there is a story worth remembering.',
+        'Stageindo captures the energy, atmosphere, and moments through a visual perspective that goes beyond documentation.',
+      ],
     },
     label: { id: 'Delapan acara, geser untuk berpindah', en: 'Eight shows, drag to move between them' },
     next: { id: 'Acara berikutnya', en: 'Next show' },
@@ -35,12 +41,8 @@ export const copy = {
   },
   /** One sentence. Each piece of text is followed by a picture, except the last. */
   statement: {
-    id: ['Di balik setiap', 'panggung, ada', 'cerita yang layak dikenang.'],
-    en: ['Behind every', 'stage, there is a', 'story worth remembering.'],
-  },
-  statementText: {
-    id: 'Stageindo mengabadikan energi, atmosfer, dan momen melalui perspektif visual yang melampaui dokumentasi.',
-    en: 'Stageindo captures the energy, atmosphere, and moments through a visual perspective that goes beyond documentation.',
+    id: ['Saat', 'lampu menyala dan', 'penonton ikut bernyanyi, kami sudah di posisi: di depan panggung, di tribun, dan', 'di\u00a0udara.'],
+    en: ['When the', 'lights come up and the', 'crowd sings back, we are already in position: at the barrier, in the stands and', 'in\u00a0the\u00a0air.'],
   },
   shows: {
     title: { id: 'Kami ada di sana.', en: 'We were there.' },
