@@ -1,102 +1,99 @@
+import { useEffect, useRef, useState } from 'react';
 import { copy, t } from '../data/copy';
 import { shows } from '../data/shows';
-import type { FittedTitle, Lang } from '../data/types';
-import type { Stage } from '../lib/useStage';
-import stage1280 from '../assets/stage-1280.webp';
-import stage2000 from '../assets/stage-2000.webp';
-import stage3000 from '../assets/stage-3000.webp';
-import { Logo } from './Logo';
-import { Title } from './Title';
+import type { Lang, Show } from '../data/types';
+import { mod } from '../lib/motion';
+import { createWave, type Wave } from '../lib/wave';
+import { ArrowIcon, PlayIcon } from './Icons';
+import { Picture } from './Picture';
 
-const [idFirst, idSecond] = copy.hero.lines.id;
-const [enFirst, enSecond] = copy.hero.lines.en;
+export type OnPlay = (show: Show, from?: Element | null) => void;
 
-const headline: Record<Lang, { wide: FittedTitle; narrow: FittedTitle }> = {
-  id: {
-    wide: { size: 7.95, lines: [{ text: `${idFirst} ${idSecond}`, width: 75 }] },
-    narrow: { size: 16, lines: [{ text: idFirst, width: 74.5 }, { text: idSecond, width: 75.4 }] },
-  },
-  en: {
-    wide: { size: 7.95, lines: [{ text: `${enFirst} ${enSecond}`, width: 80.4 }] },
-    narrow: { size: 16, lines: [{ text: enFirst, width: 77.5 }, { text: enSecond, width: 83 }] },
-  },
-};
+/** The first screen: a sound wave made of the eight shows. */
+export function Hero({ lang, onPlay }: { lang: Lang; onPlay: OnPlay }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const wave = useRef<Wave | null>(null);
+  const play = useRef(onPlay);
+  play.current = onPlay;
+  const [index, setIndex] = useState(0);
+  const [ready, setReady] = useState(false);
 
-interface Props {
-  lang: Lang;
-  other: { lang: Lang; href: string };
-  stage: Stage;
-}
+  useEffect(() => {
+    const controls = createWave({
+      canvas: canvas.current!,
+      frame: frame.current!,
+      pictures: shows.map((show) => show.picture),
+      onChange: setIndex,
+      onOpen: (at) => {
+        if (shows[at].film) play.current(shows[at], frame.current);
+        else document.getElementById('foto')?.scrollIntoView();
+      },
+    });
+    wave.current = controls;
+    setReady(true);
+    return () => controls.destroy();
+  }, []);
 
-/** The JogjaROCKarta stage. Eight of its real lamps are switches, one for each show. */
-export function Hero({ lang, other, stage }: Props) {
+  const show = shows[index];
+  const after = shows[mod(index + 1, shows.length)];
   return (
-    <header className="hero" id="top" data-hero>
-      <div className="hero__rig">
-        <div className="hero__plane">
-          <img
-            className="hero__photo"
-            src={stage2000}
-            srcSet={`${stage1280} 1280w, ${stage2000} 2000w, ${stage3000} 3000w`}
-            sizes="(max-aspect-ratio: 4/3) 134vh, 100vw"
-            width={3000}
-            height={2000}
-            alt={t(copy.hero.stageAlt, lang)}
-            fetchPriority="high"
-          />
-          <div className="hero__gel" />
-          <ul className="hero__lamps" aria-label={t(copy.nav.lamps, lang)}>
-            {shows.map((show, index) => (
-              <li
-                key={show.slug}
-                className={`switch ${show.lamp.x > 50 ? 'switch--right' : ''}`}
-                style={
-                  { left: `${show.lamp.x}%`, top: `${show.lamp.y}%`, '--c': show.light } as React.CSSProperties
-                }
-                data-lit={stage.lit === index || undefined}
-              >
-                <a
-                  href={`#${show.slug}`}
-                  onPointerEnter={() => stage.hold(index)}
-                  onPointerLeave={() => stage.hold(null)}
-                  onFocus={() => stage.hold(index)}
-                  onBlur={() => stage.hold(null)}
-                  onClick={(event) => stage.go(index, event)}
-                >
-                  <span className="switch__bulb" aria-hidden="true" />
-                  <span className="tape">{show.name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <section className="hero" id="top" data-tone="light" data-ready={ready || undefined}>
+      <div className="hero__head">
+        <h1 className="hero__title">
+          {copy.hero.lines[lang].map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </h1>
+        <p className="hero__text">{t(copy.hero.text, lang)}</p>
+      </div>
+      <div
+        className="wave"
+        role="group"
+        aria-label={t(copy.hero.label, lang)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight') wave.current?.go(1);
+          if (event.key === 'ArrowLeft') wave.current?.go(-1);
+        }}
+      >
+        <div className="wave__row">
+          <div className="wave__frame" ref={frame}>
+            <Picture {...shows[0].picture} alt={t(shows[0].picture.alt, lang)} sizes="60vw" eager />
+          </div>
+          <canvas ref={canvas} aria-hidden="true" />
+        </div>
+        <div className="wave__caption">
+          <div className="wave__name" aria-live="polite">
+            <p key={show.slug}>
+              <strong>{show.name}</strong>
+              <span>{t(show.where, lang)}</span>
+            </p>
+          </div>
+          <div className="wave__moves">
+            {show.film ? (
+              <button type="button" className="btn" onClick={() => onPlay(show, frame.current)}>
+                <PlayIcon />
+                {t(copy.shows.watch, lang)}
+              </button>
+            ) : (
+              <a className="btn" href="#foto">
+                {t(copy.shows.photos, lang)}
+              </a>
+            )}
+            <button type="button" className="round" onClick={() => wave.current?.go(-1)} aria-label={t(copy.hero.previous, lang)}>
+              <ArrowIcon back />
+            </button>
+            <button
+              type="button"
+              className="round"
+              onClick={() => wave.current?.go(1)}
+              aria-label={`${t(copy.hero.next, lang)}: ${after.name}`}
+            >
+              <ArrowIcon />
+            </button>
+          </div>
         </div>
       </div>
-
-      <div className="hero__top">
-        <Logo className="hero__logo" title="Stageindo" />
-        <nav className="hero__links" aria-label={t(copy.nav.label, lang)}>
-          <a className="link hero__link-narrow" href="#foto">
-            {t(copy.nav.photos, lang)}
-          </a>
-          <a className="link hero__link-narrow" href="#layanan">
-            {t(copy.nav.services, lang)}
-          </a>
-          <a className="link" href={other.href} hrefLang={other.lang} lang={other.lang}>
-            <span className="hero__link-wide">{t(copy.nav.switch, lang)}</span>
-            <span className="hero__link-narrow">{other.lang.toUpperCase()}</span>
-          </a>
-        </nav>
-      </div>
-
-      <div className="hero__front">
-        <Title as="h1" className="hero__title" wide={headline[lang].wide} narrow={headline[lang].narrow} />
-        <div className="hero__row">
-          <p className="hero__text">{t(copy.hero.text, lang)}</p>
-          <a className="btn btn--light" href={`#${shows[0].slug}`} onClick={(event) => stage.go(0, event)}>
-            {t(copy.hero.action, lang)}
-          </a>
-        </div>
-      </div>
-    </header>
+    </section>
   );
 }

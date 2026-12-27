@@ -3,8 +3,9 @@
 Stageindo live event portfolio by Senyum Indonesia Creative.
 Published at https://senyumindonesiacreative.github.io/stageindo/ (Indonesian) and `/stageindo/en/` (English).
 
-The stage lamps in the opening photo are the navigation. Each show owns one lamp and one colour, and
-the bar at the bottom of the screen is the lighting desk that holds the same eight lamps.
+The first screen is a sound wave made of the eight shows. Every bar is a sliver of a picture. Drag the
+wave, click a bar or use the arrow keys, and the bar at the frame opens to the whole picture. The rest
+of the page follows the same idea: narrow things open up when someone turns to them.
 
 ## Run it
 
@@ -25,9 +26,9 @@ written by hand.
 
 | File | Holds |
 | --- | --- |
-| `shows.ts` | The eight shows: title, date, text, colour, lamp position, pictures, film |
-| `photos.ts` | The photo wall, in the order of the light, from red to daylight |
-| `services.ts` | The four services |
+| `shows.ts` | The eight shows: name, date, text, picture and film |
+| `photos.ts` | The twelve photos, in order |
+| `services.ts` | The four services. Each name is in two halves, because it parts to show a picture |
 | `site.ts` | WhatsApp, email, Instagram and links to the other sites |
 | `copy.ts` | All other words on the page |
 
@@ -37,17 +38,21 @@ Pictures come from Google Drive or from the stills of a YouTube film, by id. A D
 shared as **Anyone with the link: Viewer**. The id is the long part of the sharing link:
 `drive.google.com/file/d/THIS_PART/view`. When a picture cannot load, its description takes its place.
 
-Only the opening stage photo is stored in the repository, in `src/assets`, because the whole first
-screen depends on it.
-
 ### Add a show
 
-1. Copy an entry in `shows.ts` and change its texts, colour and film.
-2. Give it a free lamp: `lamp` is a position in the opening photo, in percent from the left and top.
-3. Fit the title. Every line is stretched to the same length with the width of the typeface, from 62
-   (narrow) to 125 (wide). `size` is the type size in percent of the title's box.
-4. Add `live: { start: 6 }` to let a YouTube film play silently behind the title on large screens,
-   from that second on. Visitors can pause it, and it stays off for anyone who prefers less motion.
+1. Copy an entry in `shows.ts` and change its texts, picture and film.
+2. `focus` and `focusNarrow` say which part of the picture stays in view on wide and narrow screens.
+   `focus` is also the strip that shows while the bar is still a sliver.
+
+All shows have the same size and the same place in the wave, which has no end. Keep it that way: nothing is
+featured.
+
+## The wave
+
+`src/lib/wave.ts` draws the wave on a canvas, and `src/components/Hero.tsx` holds the words and buttons
+around it. The stylesheet decides where the open picture stands: the script measures `.wave__frame`.
+With less motion preferred, the wave stands still and only changes when asked. Without scripts, the
+first picture and the list of shows are still there.
 
 ## Work without internet access to Drive
 

@@ -11,8 +11,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
-    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/mona-sans": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

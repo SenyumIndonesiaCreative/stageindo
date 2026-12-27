@@ -1,14 +1,13 @@
-import type { Service } from './types';
+import type { Lang, Service } from './types';
 
 export const services: Service[] = [
   {
     id: 'aftermovie',
-    name: { id: 'Aftermovie', en: 'Aftermovie' },
+    parts: { id: ['After', 'movie'], en: ['After', 'movie'] },
     text: {
       id: 'Film sekitar satu menit yang merangkum seluruh acara, siap diunggah.',
       en: 'A film of about one minute that sums up the whole event, ready to post.',
     },
-    light: '#FF8A3D',
     example: { id: 'Tonton Dream Theater', en: 'Watch Dream Theater' },
     target: { film: 'dream-theater' },
     picture: {
@@ -22,12 +21,11 @@ export const services: Service[] = [
   },
   {
     id: 'highlight',
-    name: { id: 'Highlight', en: 'Highlights' },
+    parts: { id: ['High', 'light'], en: ['High', 'lights'] },
     text: {
       id: 'Momen terbaik satu malam, dipotong ringkas.',
       en: 'The best moments of one night, cut short.',
     },
-    light: '#E6BC63',
     example: { id: 'Tonton Diana Krall', en: 'Watch Diana Krall' },
     target: { film: 'diana-krall' },
     picture: {
@@ -41,12 +39,11 @@ export const services: Service[] = [
   },
   {
     id: 'photo',
-    name: { id: 'Foto panggung', en: 'Stage photos' },
+    parts: { id: ['Foto ', 'panggung'], en: ['Stage ', 'photos'] },
     text: {
       id: 'Musisi, tata lampu, dan penonton, dari depan panggung sampai tribun.',
       en: 'Performers, lights and crowd, from the front of the stage to the stands.',
     },
-    light: '#E04029',
     example: { id: 'Lihat dua belas fotonya', en: 'See the twelve photos' },
     target: { href: '#foto' },
     picture: {
@@ -60,12 +57,11 @@ export const services: Service[] = [
   },
   {
     id: 'drone',
-    name: { id: 'Drone', en: 'Drone' },
+    parts: { id: ['Dro', 'ne'], en: ['Dro', 'ne'] },
     text: {
       id: 'Panggung, penonton, dan lokasi acara dari udara.',
       en: 'The stage, the crowd and the venue from the air.',
     },
-    light: '#2FD08A',
     example: { id: 'Lihat Neverland', en: 'See Neverland' },
     target: { href: '#neverland' },
     picture: {
@@ -78,3 +74,5 @@ export const services: Service[] = [
     },
   },
 ];
+
+export const serviceName = (service: Service, lang: Lang): string => service.parts[lang].join('');

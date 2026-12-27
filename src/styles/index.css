@@ -1,32 +1,54 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/mona-sans/wdth.css';
 @import './base.css' layer(components);
-@import './stage.css' layer(components);
-@import './shows.css' layer(components);
 @import './sections.css' layer(components);
 
 @theme {
-  --font-display: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'Figtree Variable', 'Helvetica Neue', Arial, sans-serif;
-  --color-ink: #0d0e10;
-  --color-floor: #040404;
-  --color-paper: #ffffff;
+  --font-sans: 'Mona Sans Variable', 'Helvetica Neue', Arial, sans-serif;
   --color-red: #e04029;
 }
 
+/* Registered, so the whole page can fade between its two tones. */
+@property --ground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e9eaeb;
+}
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #141617;
+}
+@property --muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5b6063;
+}
+
 :root {
-  /* The light that is on. The page's script changes it; at rest it is the brand's red. */
-  --light: #e04029;
-  --edge: clamp(16px, 1.700vw, 32px);
-  --desk: 64px;
+  --ground: #e9eaeb;
+  --ink: #141617;
+  --muted: #5b6063;
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --edge: clamp(20px, 2.8vw, 48px);
+  --bar: 76px;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    --ground 0.9s ease,
+    --ink 0.9s ease,
+    --muted 0.9s ease;
+}
+[data-tone='dark']:root,
+.modal {
+  --ground: #101213;
+  --ink: #eceeef;
+  --muted: #9ba1a4;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    background: var(--color-ink);
+    background: var(--ground);
+    scroll-padding-top: var(--bar);
     -webkit-text-size-adjust: 100%;
   }
   html.is-locked {
@@ -34,28 +56,25 @@
   }
   body {
     overflow-x: clip;
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font: 400 18px/1.500 var(--font-body);
-    padding-bottom: var(--desk);
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 17px/1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--light);
-    color: var(--color-ink);
+    background: var(--ink);
+    color: var(--ground);
   }
   :focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 3px;
-  }
-  [tabindex='-1']:focus {
-    outline: none;
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
   button {
     cursor: pointer;
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: no-preference) {
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
     }
   }
 }
