@@ -639,6 +639,9 @@
   .show__name {
     font-size: 4.5vw;
   }
+  .show__text {
+    padding-block: 12px;
+  }
 }
 @media (min-width: 1800px) {
   body,
