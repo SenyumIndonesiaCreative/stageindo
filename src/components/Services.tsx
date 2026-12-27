@@ -29,7 +29,7 @@ export function Services({ lang, onPlay }: { lang: Lang; onPlay: OnPlay }) {
                 <span className="service__left" aria-hidden="true">
                   {left}
                   <span className="service__gap">
-                    <Picture {...service.picture} alt="" sizes="30vw" />
+                    <Picture {...service.picture} alt="" sizes="30vw" eager />
                   </span>
                 </span>
                 <span className="service__right" aria-hidden="true">

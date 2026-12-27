@@ -7,7 +7,7 @@ import { Picture } from './Picture';
 
 const useBrowserLayoutEffect = typeof window === 'undefined' ? () => {} : useLayoutEffect;
 
-/** Twelve photos on one table. A slider steps back until all of them fit, or right up close. */
+/** The gallery. A slider steps back until all of them fit, or right up close. */
 export function Photos({ lang, onOpen }: { lang: Lang; onOpen: (index: number, from: Element) => void }) {
   const [distance, setDistance] = useState(1);
   const list = useRef<HTMLUListElement>(null);

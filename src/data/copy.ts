@@ -2,19 +2,19 @@ import type { Lang, Localized } from './types';
 
 export const copy = {
   title: {
-    id: 'Stageindo: film dan foto konser, festival, dan acara panggung',
-    en: 'Stageindo: concert, festival and stage event films and photos',
+    id: 'Stageindo: film dan foto untuk konser, festival, dan pertunjukan',
+    en: 'Stageindo: films and photographs of concerts, festivals and live shows',
   },
   description: {
-    id: 'Portofolio Stageindo, tim dokumentasi panggung dari Senyum Indonesia Creative di Yogyakarta. Aftermovie, video highlight, foto panggung, dan drone.',
-    en: 'The portfolio of Stageindo, the live stage documentation team of Senyum Indonesia Creative in Yogyakarta. Aftermovies, highlight videos, stage photos and drone footage.',
+    id: 'Aftermovie, highlight, foto panggung, dan drone untuk konser dan festival. Stageindo berbasis di Yogyakarta, bagian dari Senyum Indonesia Creative.',
+    en: 'Aftermovies, highlights, stage photography and drone footage for concerts and festivals. Stageindo is based in Yogyakarta, part of Senyum Indonesia Creative.',
   },
   skip: { id: 'Langsung ke daftar acara', en: 'Skip to the list of shows' },
   hero: {
-    lines: { id: ['Konsernya usai.', 'Filmnya tinggal.'], en: ['The show ends.', 'The film stays.'] },
+    lines: { id: ['Konsernya usai.', 'Gemanya belum.'], en: ['The show is over.', 'The echo isn’t.'] },
     text: {
-      id: 'Stageindo memfilmkan dan memotret konser, festival, dan acara panggung di Indonesia. Bagian dari Senyum Indonesia Creative, Yogyakarta.',
-      en: 'Stageindo films and photographs concerts, festivals and stage events across Indonesia. Part of Senyum Indonesia Creative, Yogyakarta.',
+      id: 'Film dan foto untuk konser, festival, dan pertunjukan langsung. Stageindo berbasis di Yogyakarta, bagian dari Senyum Indonesia Creative.',
+      en: 'Films and photographs of concerts, festivals and live shows. Stageindo is based in Yogyakarta, part of Senyum Indonesia Creative.',
     },
     label: { id: 'Delapan acara, geser untuk berpindah', en: 'Eight shows, drag to move between them' },
     next: { id: 'Acara berikutnya', en: 'Next show' },
@@ -23,28 +23,28 @@ export const copy = {
   nav: {
     label: { id: 'Navigasi', en: 'Navigation' },
     shows: { id: 'Acara', en: 'Shows' },
-    photos: { id: 'Foto', en: 'Photos' },
+    photos: { id: 'Galeri', en: 'Gallery' },
     services: { id: 'Layanan', en: 'Services' },
-    contact: { id: 'Pesan tim', en: 'Book us' },
+    contact: { id: 'Cek jadwal', en: 'Check a date' },
     home: { id: 'Stageindo, kembali ke atas', en: 'Stageindo, back to top' },
     switch: { id: 'English', en: 'Bahasa Indonesia' },
     switchShort: { id: 'EN', en: 'ID' },
   },
   /** One sentence. Each piece of text is followed by a picture, except the last. */
   statement: {
-    id: ['Kami berdiri di antara', 'panggung dan', 'penonton, lalu pulang membawa film, foto, dan', 'gambar dari udara.'],
-    en: ['We stand between the', 'stage and the', 'crowd, and go home with films, photos and', 'footage from the air.'],
+    id: ['Saat', 'lampu menyala dan', 'penonton ikut bernyanyi, kami sudah di posisi: di depan panggung, di tribun, dan', 'di\u00a0udara.'],
+    en: ['When the', 'lights come up and the', 'crowd sings back, we are already in position: at the barrier, in the stands and', 'in\u00a0the\u00a0air.'],
   },
   shows: {
-    title: { id: 'Delapan acara', en: 'Eight shows' },
+    title: { id: 'Kami ada di sana.', en: 'We were there.' },
     watch: { id: 'Tonton filmnya', en: 'Watch the film' },
     photos: { id: 'Lihat fotonya', en: 'See the photos' },
   },
   photos: {
-    title: { id: 'Dua belas foto', en: 'Twelve photos' },
+    title: { id: 'Galeri', en: 'Gallery' },
     text: {
-      id: 'Mundur sampai tribun, atau maju ke barisan depan.',
-      en: 'Step back to the stands, or come up to the front row.',
+      id: 'Dari tribun sampai barisan depan. Geser untuk memilih tempat berdiri.',
+      en: 'From the stands to the front row. Slide to choose where you stand.',
     },
     zoom: { id: 'Jarak pandang', en: 'Viewing distance' },
     far: { id: 'Jauh', en: 'Far' },
@@ -53,30 +53,30 @@ export const copy = {
     open: { id: 'Perbesar', en: 'Enlarge' },
   },
   services: {
-    title: { id: 'Satu malam, empat cara simpan.', en: 'One night, kept four ways.' },
+    title: { id: 'Satu malam, empat cara mengenangnya.', en: 'One night, four ways to keep it.' },
   },
   booking: {
-    title: { id: 'Acaramu kapan?', en: 'When is your show?' },
+    title: { id: 'Kapan panggung berikutnya?', en: 'When is your next show?' },
     text: {
-      id: 'Ceritakan acaranya. Isinya langsung jadi pesan WhatsApp ke tim kami.',
-      en: 'Tell us about it. Your answers turn into a WhatsApp message to our team.',
+      id: 'Cukup garis besarnya. Kami susun menjadi pesan WhatsApp yang siap dikirim.',
+      en: 'Just the basics. We turn them into a WhatsApp message, ready for you to send.',
     },
-    name: { id: 'Nama acara', en: 'Name of the event' },
-    nameMissing: { id: 'Tulis dulu nama acaranya.', en: 'Please add the name of the event.' },
+    name: { id: 'Nama acara', en: 'Event name' },
+    nameMissing: { id: 'Nama acara belum diisi.', en: 'Please enter the event name.' },
     date: { id: 'Tanggal', en: 'Date' },
     city: { id: 'Kota', en: 'City' },
-    needs: { id: 'Yang dibutuhkan', en: 'What you need' },
-    send: { id: 'Kirim lewat WhatsApp', en: 'Send on WhatsApp' },
+    needs: { id: 'Kebutuhan dokumentasi', en: 'What you need' },
+    send: { id: 'Lanjut ke WhatsApp', en: 'Continue on WhatsApp' },
     message: {
-      id: 'Halo Stageindo, saya mau tanya dokumentasi acara.',
-      en: 'Hello Stageindo, I would like to ask about filming an event.',
+      id: 'Halo Stageindo, kami ingin membahas dokumentasi untuk acara berikut.',
+      en: 'Hello Stageindo, we would like to discuss coverage for the following event.',
     },
   },
   footer: {
     whatsapp: { id: 'WhatsApp', en: 'WhatsApp' },
     email: { id: 'Email', en: 'Email' },
     follow: { id: 'Instagram', en: 'Instagram' },
-    family: { id: 'Karya lain dari Senyum Indonesia Creative', en: 'More from Senyum Indonesia Creative' },
+    family: { id: 'Juga dari Senyum Indonesia Creative', en: 'Also from Senyum Indonesia Creative' },
     title: { id: 'Kontak Stageindo', en: 'Contact Stageindo' },
   },
   dialog: {
@@ -84,8 +84,8 @@ export const copy = {
     next: { id: 'Berikutnya', en: 'Next' },
     previous: { id: 'Sebelumnya', en: 'Previous' },
     youtube: { id: 'Buka di YouTube', en: 'Open on YouTube' },
-    help: { id: 'Film tidak tampil? Minta lewat WhatsApp', en: 'Film not showing? Ask on WhatsApp' },
-    helpMessage: { id: 'Halo Stageindo, saya mau menonton film', en: 'Hello Stageindo, I would like to watch the film' },
+    help: { id: 'Film tidak muncul? Hubungi kami', en: 'Film not loading? Message us' },
+    helpMessage: { id: 'Halo Stageindo, saya ingin menonton film', en: 'Hello Stageindo, I would like to watch the film' },
   },
 } as const;
 

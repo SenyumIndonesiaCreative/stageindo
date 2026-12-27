@@ -27,7 +27,7 @@ written by hand.
 | File | Holds |
 | --- | --- |
 | `shows.ts` | The eight shows: name, date, text, picture and film |
-| `photos.ts` | The twelve photos, in order |
+| `photos.ts` | The photos of the gallery, in order |
 | `services.ts` | The four services. Each name is in two halves, because it parts to show a picture |
 | `site.ts` | WhatsApp, email, Instagram and links to the other sites |
 | `copy.ts` | All other words on the page |
