@@ -1,7 +1,8 @@
 # stageindo
 
 Stageindo live event portfolio by Senyum Indonesia Creative.
-Published at https://senyumindonesiacreative.github.io/stageindo/ (Indonesian) and `/stageindo/en/` (English).
+Published at https://senyumindonesiacreative.github.io/stageindo/ (English) and `/stageindo/id/` (Indonesian).
+`/stageindo/en/` forwards to the main address.
 
 The first screen is a sound wave made of the eight shows. Every bar is a sliver of a picture. Drag the
 wave, click a bar or use the arrow keys, and the bar at the frame opens to the whole picture. The rest

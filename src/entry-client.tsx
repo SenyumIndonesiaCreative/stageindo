@@ -7,8 +7,8 @@ import type { Lang } from './data/types';
 const root = document.getElementById('root')!;
 // The built pages carry their language. The dev server has one page and goes by the address.
 const built = root.firstElementChild !== null;
-const english = built ? document.documentElement.lang === 'en' : window.location.pathname.includes('/en');
-const lang: Lang = english ? 'en' : 'id';
+const indonesian = built ? document.documentElement.lang === 'id' : window.location.pathname.includes('/id');
+const lang: Lang = indonesian ? 'id' : 'en';
 const app = (
   <StrictMode>
     <App lang={lang} />

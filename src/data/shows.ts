@@ -118,10 +118,10 @@ export const shows: Show[] = [
   {
     slug: 'prambanan-jazz',
     name: 'Prambanan Jazz',
-    where: { id: 'Hari keempat, 2023', en: 'Day four, 2023' },
+    where: { id: '2023', en: '2023' },
     text: {
-      id: 'Prambanan Jazz Festival 2023. Aftermovie resmi hari keempat.',
-      en: 'Prambanan Jazz Festival 2023. The official aftermovie of day four.',
+      id: 'Prambanan Jazz Festival 2023. Aftermovie resmi.',
+      en: 'Prambanan Jazz Festival 2023. The official aftermovie.',
     },
     picture: {
       sources: [{ kind: 'youtube', id: 'sRYyJicyQ-E', frame: 'maxres2' }],

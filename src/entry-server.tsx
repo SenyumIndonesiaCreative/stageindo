@@ -6,7 +6,7 @@ import { shows } from './data/shows';
 import { site } from './data/site';
 import type { Lang } from './data/types';
 
-export const languages: Lang[] = ['id', 'en'];
+export const languages: Lang[] = ['en', 'id'];
 
 export function render(lang: Lang): string {
   return renderToString(
@@ -21,7 +21,7 @@ const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quo
 /** Title, description, social preview and language links, written into the static page. */
 export function head(lang: Lang): string {
   const url = (l: Lang) => site.origin + pathFor(l);
-  const image = `${site.origin}${site.base}og.jpg`;
+  const image = `${site.origin}${site.base}${lang === 'en' ? 'og.jpg' : 'og-id.jpg'}`;
   const title = escape(copy.title[lang]);
   const description = escape(copy.description[lang]);
   const data = {
@@ -43,7 +43,7 @@ export function head(lang: Lang): string {
     `<meta name="description" content="${description}" />`,
     `<link rel="canonical" href="${url(lang)}" />`,
     ...languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(l)}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${url('id')}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${url('en')}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Stageindo" />`,
     `<meta property="og:locale" content="${lang === 'id' ? 'id_ID' : 'en_US'}" />`,
