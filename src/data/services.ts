@@ -5,8 +5,8 @@ export const services: Service[] = [
     id: 'aftermovie',
     parts: { id: ['After', 'movie'], en: ['After', 'movie'] },
     text: {
-      id: 'Film sekitar satu menit yang merangkum seluruh acara, siap diunggah.',
-      en: 'A film of about one minute that sums up the whole event, ready to post.',
+      id: 'Seluruh acara dalam satu film pendek. Membawa penonton kembali ke malam itu, dan ke acara berikutnya.',
+      en: 'The whole event in one short film. It takes the crowd back to that night, and on to your next one.',
     },
     example: { id: 'Tonton Dream Theater', en: 'Watch Dream Theater' },
     target: { film: 'dream-theater' },
@@ -23,8 +23,8 @@ export const services: Service[] = [
     id: 'highlight',
     parts: { id: ['High', 'light'], en: ['High', 'lights'] },
     text: {
-      id: 'Momen terbaik satu malam, dipotong ringkas.',
-      en: 'The best moments of one night, cut short.',
+      id: 'Lagu, sorak, dan momen yang paling dibicarakan, dirangkai tanpa basa-basi.',
+      en: 'The songs, the roar and the moments people talk about, cut tight.',
     },
     example: { id: 'Tonton Diana Krall', en: 'Watch Diana Krall' },
     target: { film: 'diana-krall' },
@@ -41,10 +41,10 @@ export const services: Service[] = [
     id: 'photo',
     parts: { id: ['Foto ', 'panggung'], en: ['Stage ', 'photos'] },
     text: {
-      id: 'Musisi, tata lampu, dan penonton, dari depan panggung sampai tribun.',
-      en: 'Performers, lights and crowd, from the front of the stage to the stands.',
+      id: 'Musisi, tata cahaya, dan wajah-wajah di barisan depan. Untuk pers, sponsor, dan arsip acara.',
+      en: 'Artists, lighting and the faces in the front row. For press, sponsors and your archive.',
     },
-    example: { id: 'Lihat dua belas fotonya', en: 'See the twelve photos' },
+    example: { id: 'Lihat foto-fotonya', en: 'See the photographs' },
     target: { href: '#foto' },
     picture: {
       sources: [{ kind: 'drive', id: '19e3oOBvUZryG4BVlrzhH-Z2Cc096ozNX' }],
@@ -59,8 +59,8 @@ export const services: Service[] = [
     id: 'drone',
     parts: { id: ['Dro', 'ne'], en: ['Dro', 'ne'] },
     text: {
-      id: 'Panggung, penonton, dan lokasi acara dari udara.',
-      en: 'The stage, the crowd and the venue from the air.',
+      id: 'Skala yang hanya terlihat dari atas: panggung, lautan penonton, dan lokasinya.',
+      en: 'The scale you only see from above: the stage, the sea of people and the place itself.',
     },
     example: { id: 'Lihat Neverland', en: 'See Neverland' },
     target: { href: '#neverland' },

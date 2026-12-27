@@ -16,7 +16,10 @@
   align-items: end;
 }
 .hero__title {
-  font-size: clamp(40px, min(6.1vw, 10.4dvh), 116px);
+  /* Each sentence keeps to one line: the longest one is just under 11.9 times the type size. */
+  --room: calc(100vw - 2 * var(--edge));
+  font-size: min(var(--room) / 11.9, 10.4dvh, 116px);
+  white-space: nowrap;
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.045em;
@@ -28,6 +31,10 @@
   max-width: 40ch;
   color: var(--muted);
   text-wrap: pretty;
+}
+.hero__text p:first-child {
+  margin-bottom: 6px;
+  color: var(--ink);
 }
 .wave {
   display: grid;
@@ -104,12 +111,15 @@
 }
 @media (min-width: 900px) {
   .hero__head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 23rem);
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+  .hero__title {
+    --room: calc(100vw - 21rem - 3 * var(--edge));
   }
 }
 @media (max-width: 899px) {
   .hero {
-    --frame-h: clamp(220px, 42dvh, 440px);
+    --frame-h: clamp(220px, 37dvh, 440px);
     --frame-w: min(74vw, var(--frame-h) * 1.2);
     --frame-left: calc(var(--edge) + 26px);
   }

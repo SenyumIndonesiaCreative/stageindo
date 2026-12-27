@@ -11,7 +11,7 @@ import { copy, t } from './data/copy';
 import { site } from './data/site';
 import type { Lang, Show } from './data/types';
 
-export const pathFor = (lang: Lang) => (lang === 'id' ? site.base : `${site.base}en/`);
+export const pathFor = (lang: Lang) => (lang === 'en' ? site.base : `${site.base}id/`);
 
 export function App({ lang }: { lang: Lang }) {
   const [film, setFilm] = useState<{ show: Show; from?: DOMRect } | null>(null);

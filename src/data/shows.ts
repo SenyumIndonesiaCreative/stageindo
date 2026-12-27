@@ -7,8 +7,8 @@ export const shows: Show[] = [
     name: 'Deep Purple',
     where: { id: 'Solo, 10 Maret 2023', en: 'Solo, 10 March 2023' },
     text: {
-      id: 'World Tour 2023 di Edutorium UMS, Solo, 10 Maret 2023. Film dokumentasi resmi untuk Rajawali Indonesia.',
-      en: 'World Tour 2023 at Edutorium UMS, Solo, 10 March 2023. Official documentation film for Rajawali Indonesia.',
+      id: 'Edutorium UMS, Solo, 10 Maret 2023. Film dokumentasi resmi World Tour 2023 untuk Rajawali Indonesia.',
+      en: 'Edutorium UMS, Solo, 10 March 2023. The official World Tour 2023 film for Rajawali Indonesia.',
     },
     picture: {
       sources: [{ kind: 'drive', id: '1FZNcNySUdK0K0NQY4qwuDsqpFXI03Et2' }],
@@ -26,8 +26,8 @@ export const shows: Show[] = [
     name: 'Westlife',
     where: { id: 'Candi Prambanan, 2022', en: 'Prambanan Temple, 2022' },
     text: {
-      id: 'The Wild Dreams Tour 2022 di Candi Prambanan. Film dokumentasi resmi untuk Rajawali Indonesia.',
-      en: 'The Wild Dreams Tour 2022 at Prambanan Temple. Official documentation film for Rajawali Indonesia.',
+      id: 'Candi Prambanan, 2022. Film dokumentasi resmi The Wild Dreams Tour untuk Rajawali Indonesia.',
+      en: 'Prambanan Temple, 2022. The official Wild Dreams Tour film for Rajawali Indonesia.',
     },
     picture: {
       sources: [{ kind: 'youtube', id: 'g_sjut-NIiA', frame: 'maxresdefault' }],
@@ -45,8 +45,8 @@ export const shows: Show[] = [
     name: 'Dream Theater',
     where: { id: 'Ancol, 12 Mei 2023', en: 'Ancol, 12 May 2023' },
     text: {
-      id: 'Perhentian terakhir Top of the World Tour di Ecopark Ancol, Jakarta, 12 Mei 2023. Aftermovie resmi untuk Rajawali Indonesia.',
-      en: 'The last stop of the Top of the World Tour at Ecopark Ancol, Jakarta, 12 May 2023. Official aftermovie for Rajawali Indonesia.',
+      id: 'Ecopark Ancol, Jakarta, 12 Mei 2023. Aftermovie resmi penutup Top of the World Tour untuk Rajawali Indonesia.',
+      en: 'Ecopark Ancol, Jakarta, 12 May 2023. The official aftermovie of the last Top of the World Tour stop, for Rajawali Indonesia.',
     },
     picture: {
       sources: [{ kind: 'youtube', id: 'UDPQ6Xc0I9I', frame: 'maxres3' }],
@@ -64,8 +64,8 @@ export const shows: Show[] = [
     name: 'Diana Krall',
     where: { id: 'Jakarta, 2024', en: 'Jakarta, 2024' },
     text: {
-      id: 'Live in Jakarta 2024. Video highlight untuk Rajawali Indonesia.',
-      en: 'Live in Jakarta 2024. Highlight video for Rajawali Indonesia.',
+      id: 'Jakarta, 2024. Video highlight konser Live in Jakarta untuk Rajawali Indonesia.',
+      en: 'Jakarta, 2024. Highlights from Live in Jakarta, for Rajawali Indonesia.',
     },
     picture: {
       sources: [{ kind: 'drive', id: '1nHSiffwG8o7dqUrTLTT-MBQOJ6nNHiLH' }],
@@ -83,8 +83,8 @@ export const shows: Show[] = [
     name: 'Pesta Bergoyang',
     where: { id: 'Surabaya, 2024', en: 'Surabaya, 2024' },
     text: {
-      id: 'Surabaya, 2024. Video dokumentasi untuk Pesta Bergoyang.',
-      en: 'Surabaya, 2024. Documentation video for Pesta Bergoyang.',
+      id: 'Surabaya, 2024. Film dokumentasi acara.',
+      en: 'Surabaya, 2024. The event film.',
     },
     picture: {
       sources: [{ kind: 'drive', id: '10uOicJcHQee4eX96popp_o3JOjKMNt5r' }],
@@ -101,8 +101,8 @@ export const shows: Show[] = [
     name: 'Neverland',
     where: { id: 'Malang, 2026', en: 'Malang, 2026' },
     text: {
-      id: 'Malang, 2026. Aftermovie, foto panggung, dan drone untuk Neverland.',
-      en: 'Malang, 2026. Aftermovie, stage photos and drone footage for Neverland.',
+      id: 'Malang, 2026. Aftermovie, foto panggung, dan gambar udara.',
+      en: 'Malang, 2026. Aftermovie, stage photography and aerial footage.',
     },
     picture: {
       sources: [{ kind: 'drive', id: '1lQ0tcrHQrBhZ8KqO1FHj7niSYZEPEFZH' }],
@@ -118,10 +118,10 @@ export const shows: Show[] = [
   {
     slug: 'prambanan-jazz',
     name: 'Prambanan Jazz',
-    where: { id: 'Hari keempat, 2023', en: 'Day four, 2023' },
+    where: { id: '2023', en: '2023' },
     text: {
-      id: 'Hari keempat Prambanan Jazz Festival 2023. Aftermovie resmi.',
-      en: 'Day four of Prambanan Jazz Festival 2023. Official aftermovie.',
+      id: 'Prambanan Jazz Festival 2023. Aftermovie resmi.',
+      en: 'Prambanan Jazz Festival 2023. The official aftermovie.',
     },
     picture: {
       sources: [{ kind: 'youtube', id: 'sRYyJicyQ-E', frame: 'maxres2' }],
@@ -138,8 +138,8 @@ export const shows: Show[] = [
     name: 'JogjaROCKarta',
     where: { id: 'Yogyakarta', en: 'Yogyakarta' },
     text: {
-      id: 'Foto panggung dan penonton di Yogyakarta.',
-      en: 'Stage and crowd photos in Yogyakarta.',
+      id: 'Yogyakarta. Foto panggung dan lautan penontonnya.',
+      en: 'Yogyakarta. Photographs of the stage and its sea of fans.',
     },
     picture: {
       sources: [{ kind: 'drive', id: '1o-jEyuDw4cy4bgMBSIrcrAUwIT2PoQz5' }],
