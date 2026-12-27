@@ -11,7 +11,10 @@ export const copy = {
   },
   skip: { id: 'Langsung ke daftar acara', en: 'Skip to the list of shows' },
   hero: {
-    lines: { id: ['Konsernya usai.', 'Gemanya belum.'], en: ['The show is over.', 'The echo isn’t.'] },
+    lines: {
+      id: ['Pertunjukan telah usai.', 'Kenangannya tetap hidup.'],
+      en: ['The show is over.', 'The memories keep living.'],
+    },
     text: {
       id: 'Film dan foto untuk konser, festival, dan pertunjukan langsung. Stageindo berbasis di Yogyakarta, bagian dari Senyum Indonesia Creative.',
       en: 'Films and photographs of concerts, festivals and live shows. Stageindo is based in Yogyakarta, part of Senyum Indonesia Creative.',
