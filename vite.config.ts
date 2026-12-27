@@ -1,8 +1,9 @@
-import { createReadStream, existsSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import { join, normalize } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite';
+import { LETTERS } from './src/data/wordmark.ts';
 
 /**
  * With VITE_MEDIA=local the page reads photos from ./dev-media instead of Google Drive and
@@ -29,12 +30,23 @@ function localMedia(base: string): Plugin {
   };
 }
 
+/** Writes the loader into the page itself, so it runs before anything else has to arrive. */
+function loader(): Plugin {
+  return {
+    name: 'loader',
+    transformIndexHtml: (html) => {
+      const code = readFileSync(join(process.cwd(), 'src/loader/loader.js'), 'utf8').replace('__LETTERS__', () => JSON.stringify(LETTERS));
+      return html.replace('<!--loader-->', () => `<script>\n${code}</script>`);
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const base = '/stageindo/';
   const env = loadEnv(mode, process.cwd());
   const local = (process.env.VITE_MEDIA ?? env.VITE_MEDIA) === 'local';
   return {
     base,
-    plugins: [react(), tailwindcss(), ...(local ? [localMedia(base)] : [])],
+    plugins: [react(), tailwindcss(), loader(), ...(local ? [localMedia(base)] : [])],
   };
 });

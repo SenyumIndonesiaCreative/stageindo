@@ -317,3 +317,8 @@
     transition-delay: 0s !important;
   }
 }
+
+/* While the loader runs, it draws the logo of the bar itself. */
+[data-loading] .bar .logo {
+  visibility: hidden;
+}

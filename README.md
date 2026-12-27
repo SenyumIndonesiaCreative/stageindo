@@ -55,6 +55,13 @@ around it. The stylesheet decides where the open picture stands: the script meas
 With less motion preferred, the wave stands still and only changes when asked. Without scripts, the
 first picture and the list of shows are still there.
 
+## The loader
+
+`src/loader/loader.js` is written into the page by `vite.config.ts` and runs first. The wordmark folds into
+the icon, the bars move until the first picture and the fonts are there, and the icon opens into the logo in
+the bar. It shows once per visit, never waits longer than `LONGEST`, and any click or key skips it. With less
+motion preferred, or without scripts, the page simply opens. Add `?loader` to the address to see it again.
+
 ## Work without internet access to Drive
 
 Put pictures in `dev-media/` (ignored by git), named `<drive id>.jpg` or `yt_<youtube id>_<frame>.jpg`,
